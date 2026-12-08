@@ -14,8 +14,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Prix decides par le serveur : le navigateur n'envoie que le nom de l'offre.
 const PLANS = {
   starter:    { name: 'Allo Nova - Starter',    amount: 9900,  interval: 'month' },
-  pro:        { name: 'Allo Nova - Pro',        amount: 34900, interval: 'month' },
-  entreprise: { name: 'Allo Nova - Entreprise', amount: 149900, interval: 'month' },
+  pro:        { name: 'Allo Nova - Pro',        amount: 55000, interval: 'month' },
+  entreprise: { name: 'Allo Nova - Entreprise', amount: 600000, interval: 'year' },
 };
 
 app.post('/create-checkout-session', async (req, res) => {
