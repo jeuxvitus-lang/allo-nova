@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allô Nova – Centre d’appels nouvelle génération</title>
+<meta name="description" content="Allô Nova, centre d'appels : appels entrants et sortants, 24h/24, cinq langues, mise en route en 72 heures. Site de démonstration.">
+<style>
+
+/* ===== Allô Nova — feuille de style commune ===== */
+:root{--bg:#0b0b1e;--card:#15153a;--a:#7c5cff;--b:#00e0c6;--t:#f2f2ff;--m:#9a9acb;--m2:#b9b9dd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden;line-height:1.5}
+a{text-decoration:none;color:var(--b)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+img{max-width:100%;height:auto}
+h1,h2,h3{line-height:1.2}
+
+/* ===== Menu commun ===== */
+nav.site{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+ padding:14px 6%;background:rgba(11,11,30,.82);backdrop-filter:blur(12px);z-index:30;border-bottom:1px solid #1c1c48}
+nav.site .marque{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px;color:var(--t)}
+nav.site .marque i{width:13px;height:13px;border-radius:50%;background:var(--b);box-shadow:0 0 0 0 var(--b);animation:anneau 1.8s infinite}
+nav.site ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav.site ul a{color:var(--m2);font-size:.95rem;transition:.3s;padding:6px 2px}
+nav.site ul a:hover,nav.site ul a[aria-current]{color:var(--b)}
+nav.site .cta{padding:11px 22px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-weight:700;font-size:.92rem;transition:.3s}
+nav.site .cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,92,255,.45)}
+@media(max-width:860px){nav.site ul{display:none}}
+
+/* ===== Pied de page commun ===== */
+footer.site{border-top:1px solid #25255a;margin-top:60px;padding:34px 6%;color:var(--m);font-size:.88rem;
+ display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center}
+footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
+footer.site a{color:var(--m);transition:.3s}footer.site a:hover{color:var(--b)}
+footer.site .mention{color:#7d7da8;width:100%;font-size:.8rem}
+
+/* ===== Boutons, cartes, titres ===== */
+.btn{display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));
+ color:#fff;font-weight:700;border:0;cursor:pointer;transition:.3s;font-size:1rem;text-align:center}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px rgba(124,92,255,.5)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.card{background:var(--card);padding:34px 28px;border-radius:24px;border:1px solid #25255a;transition:.4s}
+h2.sec{font-size:clamp(1.6rem,3.4vw,2.3rem);text-align:center;margin-bottom:12px}
+p.sub{text-align:center;color:var(--m2);margin-bottom:48px}
+section{padding:90px 6%;position:relative}
+.stars{color:#ffc857;letter-spacing:3px}
+
+/* ===== Animations communes ===== */
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes down{from{opacity:0;transform:translateY(-34px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes anneau{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.rv{opacity:0;transform:translateY(44px);transition:.9s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+:root{--bg:#0b0b1e;--card:#15153a;--a:#7c5cff;--b:#00e0c6;--t:#f2f2ff;--m:#9a9acb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(11,11,30,.7);backdrop-filter:blur(12px);z-index:10;animation:down .8s both}
+.logo{font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--b);box-shadow:0 0 0 0 var(--b);animation:ring 1.8s infinite}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:var(--m);text-decoration:none;transition:.3s}nav a:hover{color:var(--b)}
+.btn{display:inline-block;padding:14px 30px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:.3s;font-size:1rem}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 30px rgba(124,92,255,.5)}
+header{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:120px 6% 60px;position:relative}
+
+
+
+.hero{position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.1;margin-bottom:22px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--m);font-size:1.15rem;margin-bottom:34px;max-width:480px}
+.hero>*{animation:up .7s both}
+.phone{position:relative;z-index:1;justify-self:center;width:280px;height:500px;border-radius:40px;background:var(--card);border:2px solid #2d2d6b;padding:30px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.avatar{width:90px;height:90px;border-radius:50%;margin:30px auto 16px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:2.4rem;position:relative}
+.avatar::before,.avatar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--b);animation:wave 2s infinite}
+.avatar::after{animation-delay:1s}
+.wave{display:flex;gap:5px;justify-content:center;align-items:center;height:60px;margin:30px 0}
+.wave b{width:6px;background:var(--b);border-radius:4px}
+.wave b:nth-child(2n){animation-delay:.2s;background:var(--a)}.wave b:nth-child(3n){animation-delay:.45s}
+.wave b:nth-child(5n){animation-delay:.7s}
+.timer{color:var(--m);font-variant-numeric:tabular-nums}
+.end{margin-top:30px;width:60px;height:60px;border-radius:50%;background:#ff4d6d;display:inline-grid;place-items:center;font-size:1.4rem}
+section{padding:100px 6%;position:relative}
+h2{font-size:2.4rem;text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--m);margin-bottom:60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats div{background:var(--card);padding:34px 10px;border-radius:22px}
+.stats strong{font-size:2.8rem;display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.stats span{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{background:var(--card);padding:36px 28px;border-radius:24px;border:1px solid #25255a;transition:.4s}
+.card:hover{transform:translateY(-10px) rotate(-1deg);border-color:var(--b);box-shadow:0 20px 50px rgba(0,224,198,.15)}
+.card .ic{font-size:2.4rem;margin-bottom:16px;display:inline-block;transition:.4s}.card:hover .ic{transform:scale(1.3) rotate(10deg)}
+.card p{color:var(--m);margin-top:10px;line-height:1.5}
+.steps{display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
+.step{flex:1;min-width:200px;text-align:center}
+.step .n{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b))}
+.step p{color:var(--m)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:960px;margin:auto}
+.price .card{text-align:center}.price .big{font-size:2.6rem;font-weight:800;margin:14px 0}
+.price .hot{border-color:var(--a);transform:scale(1.05)}
+.price li{list-style:none;color:var(--m);margin:8px 0}
+form{max-width:520px;margin:auto;display:grid;gap:14px}
+input,textarea{padding:16px;border-radius:14px;border:1px solid #2d2d6b;background:var(--card);color:var(--t);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--a)}
+footer{text-align:center;padding:40px;color:var(--m)}
+.rv{opacity:0;transform:translateY(50px);transition:1s}.rv.on{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes down{from{opacity:0;transform:translateY(-40px)}}
+
+@keyframes ring{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+50%{height:55px}
+92%,96%{transform:rotate(-12deg)}94%,98%{transform:rotate(12deg)}
+@media(max-width:800px){header{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 30px}nav ul{display:none}.stats{grid-template-columns:1fr 1fr}.price .hot{transform:none}}
+
+.trust{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;color:#5c5c99;font-weight:800;letter-spacing:2px;padding:10px 6% 0}
+.trust span:nth-child(2n){animation-delay:1s}
+
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.tm .card p{font-style:italic;color:var(--t)}.tm small{color:var(--m);display:block;margin-top:14px}
+.stars{color:#ffc857;letter-spacing:3px}
+.fab{position:fixed;right:24px;bottom:24px;z-index:20;width:68px;height:68px;border-radius:50%;border:0;font-size:1.7rem;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;animation:ring2 2s infinite;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(0,224,198,.7)}100%{box-shadow:0 0 0 26px transparent}}
+#modal{position:fixed;inset:0;background:rgba(5,5,20,.8);backdrop-filter:blur(8px);z-index:50;display:none;place-items:center}
+#modal.open{display:grid}
+.ph{width:340px;max-width:94vw;background:#10102e;border:2px solid #2d2d6b;border-radius:36px;padding:26px;text-align:center;animation:up .5s both}
+.ph h3{margin:6px 0}.status{color:var(--m);min-height:22px;font-size:.9rem}
+.scr{background:var(--card);border-radius:14px;padding:12px;margin:12px 0;font-size:1.5rem;letter-spacing:3px;min-height:52px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{padding:14px;border-radius:50%;border:0;background:var(--card);color:var(--t);font-size:1.2rem;cursor:pointer}.pad button:hover{background:#25255a}
+.act{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.rd{width:62px;height:62px;border-radius:50%;border:0;font-size:1.4rem;cursor:pointer;color:#fff}
+.green{background:#22c55e}.red{background:#ff4d6d}
+#talk{display:none}
+.chat{height:170px;overflow:auto;text-align:left;font-size:.9rem;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.chat div{padding:8px 12px;border-radius:14px;max-width:85%}
+.ia{background:#25255a;align-self:flex-start}.me{background:var(--a);align-self:flex-end}
+.tin{display:flex;gap:6px}.tin input{flex:1;padding:10px;border-radius:12px}
+.tin button{border:0;border-radius:12px;padding:0 14px;background:var(--b);cursor:pointer}
+.mic{font-size:.8rem;color:var(--m)}
+.speaking .wave b{animation-duration:.5s}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.chips button{border:1px solid var(--b);background:transparent;color:var(--b);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:.8rem}
+.chips button:hover{background:var(--b);color:#0b0b1e}
+.demo-hl{outline:3px solid var(--b);outline-offset:10px;border-radius:24px;transition:.4s;animation:glow 1.5s infinite}
+@keyframes glow{50%{outline-color:var(--a)}}
+#modal.mini{background:transparent;backdrop-filter:none;place-items:end end;pointer-events:none;padding:20px}
+#modal.mini .ph{pointer-events:auto;width:300px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+#modal.mini .chat{height:110px}
+.vox{width:100%;margin:6px 0;padding:6px;border-radius:10px;background:var(--card);color:var(--t);border:1px solid #2d2d6b;font-size:.75rem}select{padding:16px;border-radius:14px;border:1px solid #2d2d6b;background:var(--card);color:var(--t);font:inherit;width:100%}
+select:focus{outline:2px solid var(--a)}
+#formok{display:none;color:var(--b);font-weight:700;text-align:center}
+
+
+:root{--bg:#0b0b1e;--card:#15153a;--a:#7c5cff;--b:#00e0c6;--t:#f2f2ff;--m:#9a9acb}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--t);font-family:system-ui,Segoe UI,Roboto,sans-serif;padding:30px 5% 80px}
+a{text-decoration:none}
+.logo{font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:10px;color:var(--t);margin-bottom:26px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--b);animation:ring 1.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--b)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+.lead{color:var(--m);max-width:620px;margin-bottom:22px}
+.wrap{max-width:1080px;margin:auto}
+.top{display:grid;grid-template-columns:260px 1fr;gap:30px;margin-bottom:40px}
+.score{background:var(--card);border:1px solid #25255a;border-radius:24px;padding:28px;text-align:center;animation:up .7s both}
+.score .n{font-size:3.6rem;font-weight:800;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent;line-height:1}
+.score .st{color:#ffc857;letter-spacing:4px;font-size:1.2rem;margin:6px 0}
+.score small{color:var(--m)}
+.bars{background:var(--card);border:1px solid #25255a;border-radius:24px;padding:24px;animation:up .7s .1s both}
+.bar{display:flex;align-items:center;gap:12px;margin:9px 0;color:var(--m);font-size:.9rem}
+.bar .tr{flex:1;height:9px;background:#0f0f2c;border-radius:6px;overflow:hidden}
+.bar .fi{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));border-radius:6px;transition:width 1.1s ease-out}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{border:1px solid #2d2d6b;background:transparent;color:var(--m);border-radius:20px;padding:9px 16px;cursor:pointer;font:inherit;transition:.3s}
+.filters button:hover{color:var(--t);border-color:var(--a)}
+.filters button.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.rev{background:var(--card);border:1px solid #25255a;border-radius:22px;padding:24px;opacity:0;transform:translateY(30px);transition:.6s}
+.rev.on{opacity:1;transform:none}
+.rev.hide{display:none}
+.rev header{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b))}
+.rev header span{display:block;color:var(--m);font-size:.82rem}
+.rev .stars{color:#ffc857;letter-spacing:2px;margin-bottom:10px;font-size:.95rem}
+.rev .stars b{color:var(--m);letter-spacing:0;font-size:.8rem;margin-left:6px}
+.rev p{line-height:1.55}
+.rev footer{display:flex;justify-content:space-between;margin-top:16px;color:var(--m);font-size:.78rem}
+.rev .ok{color:var(--b)}
+.note{background:#15153a;border-left:3px solid var(--b);border-radius:12px;padding:14px 18px;color:var(--m);font-size:.85rem;margin-bottom:30px}
+@media(max-width:800px){.top{grid-template-columns:1fr}}
+
+
+:root{--bg:#0b0b1e;--card:#15153a;--a:#7c5cff;--b:#00e0c6;--t:#f2f2ff;--m:#9a9acb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:30px 5%}
+a{color:var(--b);text-decoration:none}
+.logo{font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:10px;margin-bottom:30px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--b);animation:ring 1.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--b)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.wrap{max-width:960px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.box{background:var(--card);border:1px solid #25255a;border-radius:24px;padding:30px;animation:up .7s both}
+.box+.box{animation-delay:.15s}
+h1{font-size:1.6rem;margin-bottom:6px}h2{font-size:1.1rem;margin:20px 0 10px}
+.sub{color:var(--m);margin-bottom:20px}
+label{display:block;color:var(--m);font-size:.85rem;margin:12px 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2d2d6b;background:#0f0f2c;color:var(--t);font:inherit}
+input:focus{outline:2px solid var(--a)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tab{padding:14px 6px;border-radius:14px;border:2px solid #2d2d6b;background:#0f0f2c;color:var(--t);cursor:pointer;font:inherit;font-weight:600;transition:.3s}
+.tab.on{border-color:var(--b);background:#12294a}
+.btn{width:100%;margin-top:22px;padding:16px;border-radius:50px;border:0;cursor:pointer;font-weight:700;font-size:1.05rem;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));transition:.3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,92,255,.5)}.btn:disabled{opacity:.6}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #25255a}
+.total{font-size:1.4rem;font-weight:800;border:0;padding-top:16px}
+.plans{display:flex;gap:8px;margin:14px 0}
+.plans a{flex:1;text-align:center;padding:8px;border-radius:10px;border:1px solid #2d2d6b;color:var(--m);font-size:.9rem}
+.plans a.on{border-color:var(--a);color:#fff;background:#25255a}
+.lock{color:var(--m);font-size:.8rem;text-align:center;margin-top:14px}
+#done{display:none;text-align:center;padding:50px 20px}
+#done .ck{font-size:4.5rem;animation:pop .6s both}@keyframes pop{from{transform:scale(0)}}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #fff5;border-top-color:#fff;border-radius:50%;animation:r 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes r{to{transform:rotate(360deg)}}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+
+
+/* ===== Panneaux annexes ===== */
+.annexe{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:40;padding:0 0 60px}
+.annexe-tete{position:sticky;top:0;background:rgba(11,11,30,.92);backdrop-filter:blur(10px);padding:18px 6%;
+ display:flex;align-items:center;gap:18px;border-bottom:1px solid #1c1c48;z-index:2}
+.annexe-tete h1{font-size:1.4rem}
+.fermer{margin-left:auto;border:1px solid #2d2d6b;background:transparent;color:var(--t);border-radius:50px;
+ padding:10px 20px;cursor:pointer;font:inherit}.fermer:hover{border-color:var(--a)}
+body.annexe-ouverte{overflow:hidden}
+/* ===== Formulaire « laisser mon avis » ===== */
+.ecrire{background:var(--card);border:1px solid #2b2b63;border-radius:26px;padding:28px;margin:0 0 34px}
+.ecrire h2{font-size:1.35rem;margin-bottom:6px}
+.ecrire .aide{color:var(--m2);font-size:.9rem;margin-bottom:20px}
+.ecrire .grille-champs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ecrire .grille-champs .plein{grid-column:1/-1}
+.ecrire input,.ecrire select,.ecrire textarea{width:100%;padding:15px;border-radius:14px;border:1px solid #2d2d6b;
+ background:#0f0f2c;color:var(--t);font:inherit;resize:vertical}
+.ecrire input:focus,.ecrire select:focus,.ecrire textarea:focus{outline:2px solid var(--a)}
+.ecrire .bas{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.ecrire button{border:0;border-radius:50px;padding:15px 32px;cursor:pointer;font:inherit;font-weight:700;color:#fff;
+ background:linear-gradient(90deg,var(--a),var(--b));transition:.3s}
+.ecrire button:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,92,255,.45)}
+#e-msg{font-weight:600;font-size:.9rem;color:var(--b)}
+
+
+
+@media(max-width:700px){.ecrire .grille-champs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script>
+/* ============================================================
+   FICHE ENTREPRISE — c'est ici que chaque client du pack
+   Entreprise remplit ses informations. Lea lit ce bloc et
+   ne repond qu'a partir de lui.
+   ============================================================ */
+window.ENTREPRISE = {
+  nom: "Allô Nova",
+  activite: "centre d'appels externalisé",
+  slogan: "Chaque appel mérite une vraie voix",
+  telephone: "01 23 45 67 89",
+  email: "contact@allonova.fr",
+  adresse: "12 rue de la République, 75011 Paris",
+  horaires: "24 heures sur 24, 7 jours sur 7 avec les offres Pro et Entreprise. Horaires de bureau avec Starter.",
+  delaiMiseEnRoute: "72 heures",
+  langues: ["français", "anglais", "espagnol", "allemand", "arabe"],
+  services: [
+    "Appels entrants : standard, support client, prise de rendez-vous, service après-vente",
+    "Appels sortants : prospection, relances d'impayés, enquêtes de satisfaction",
+    "Interprétariat téléphonique en cinq langues",
+    "Reporting en direct et analyse hebdomadaire"
+  ],
+  offres: [
+    { nom: "Starter", prix: "99 euros par mois", details: "200 appels, horaires de bureau, rapport mensuel" },
+    { nom: "Pro", prix: "349 euros par mois", details: "1 000 appels, service 7 jours sur 7, reporting en direct" },
+    { nom: "Entreprise", prix: "1 499 euros par mois", details: "volume illimité, service 24 heures sur 24, équipe dédiée" }
+  ],
+  engagement: "Sans engagement de durée. Résiliation à tout moment depuis l'espace client.",
+  delaiAttente: "12 secondes en moyenne",
+  satisfaction: "98 pour cent",
+  effectif: "350 conseillers",
+  confidentialite: "Données hébergées en Europe, conformité RGPD, enregistrements chiffrés.",
+  questionsFrequentes: [
+    { q: "Etes-vous disponibles la nuit ?", r: "Oui, avec les offres Pro et Entreprise, nous répondons 24 heures sur 24 et 7 jours sur 7." },
+    { q: "Puis-je essayer avant de payer ?", r: "Oui, une démonstration guidée est disponible immédiatement, et un conseiller peut organiser un essai." },
+    { q: "Comment résilier ?", r: "Aucun engagement : la résiliation se fait à tout moment depuis votre espace client, par email ou par téléphone." },
+    { q: "Mes données sont-elles protégées ?", r: "Oui. Les données sont hébergées en Europe, les enregistrements sont chiffrés et nous signons un accord de confidentialité avec chaque conseiller." }
+  ],
+  interdits: [
+    "Ne jamais inventer un prix, un délai ou un engagement qui ne figure pas dans cette fiche.",
+    "Ne jamais promettre une remise ou un geste commercial.",
+    "Ne jamais communiquer d'information sur un autre client.",
+    "Ne jamais traiter un paiement ni demander un numéro de carte pendant l'appel."
+  ],
+  repli: "Je n'ai pas cette information. Je la note et un conseiller vous rappelle avec la réponse exacte."
+};
+</script>
+<span id="accueil"></span>
+<nav class="site" aria-label="Navigation principale">
+<a class="marque" href="#accueil"><i></i>Allô Nova</a>
+<ul>
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#process">Fonctionnement</a></li>
+<li><a href="#avis-sec">Avis</a></li>
+<li><a href="#tarifs">Tarifs</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a class="cta" href="#contact">Être rappelé</a>
+</nav>
+<main>
+<div id="vue-accueil">
+<header>
+
+<div class="hero">
+<h1>Chaque appel mérite une <span>vraie voix</span>.</h1>
+<p>Allô Nova gère vos appels entrants et sortants 24h/24 avec des conseillers formés, chaleureux et réactifs.</p>
+<a class="btn" href="#contact">Demander une démo</a> <a class="btn" href="#" onclick="openCall();return false" style="background:#22c55e;margin-left:8px">📞 Appeler Léa (IA)</a>
+</div>
+<div class="phone">
+<div class="avatar">🎧</div>
+<strong>Appel en cours…</strong>
+<div class="timer" id="timer">00:00</div>
+<div class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="end">📞</div>
+</div>
+</header>
+
+<div class="trust"><span>VOLTASHOP</span><span>BLEU IMMO</span><span>MEDILIA</span><span>ORBIT BANK</span><span>NATURA+</span></div>
+<section>
+<div class="stats rv">
+<div><strong data-n="98">0</strong><span>% de satisfaction · donnée de démonstration</span></div>
+<div><strong data-n="24">0</strong><span>h/24, 7j/7 · donnée de démonstration</span></div>
+<div><strong data-n="12">0</strong><span>secondes d'attente moyenne · donnée de démonstration</span></div>
+<div><strong data-n="350">0</strong><span>conseillers · donnée de démonstration</span></div>
+</div>
+</section>
+
+<section id="services">
+<h2 class="rv">Nos services</h2><p class="sub rv">Une équipe dédiée, à votre image.</p>
+<div class="grid">
+<div class="card rv"><span class="ic">📥</span><h3>Appels entrants</h3><p>Standard, support client, prise de rendez-vous et SAV.</p></div>
+<div class="card rv"><span class="ic">📤</span><h3>Appels sortants</h3><p>Prospection, relances et enquêtes de satisfaction.</p></div>
+<div class="card rv"><span class="ic">🌍</span><h3>Multilingue</h3><p>Français, anglais, espagnol, allemand et arabe.</p></div>
+<div class="card rv"><span class="ic">📊</span><h3>Reporting live</h3><p>Tableau de bord en temps réel et analyses hebdomadaires.</p></div>
+</div>
+</section>
+
+<section id="process">
+<h2 class="rv">Comment ça marche</h2><p class="sub rv">Opérationnel en 72 heures.</p>
+<div class="steps">
+<div class="step rv"><div class="n">1</div><h3>Brief</h3><p>On définit vos scripts et objectifs.</p></div>
+<div class="step rv"><div class="n">2</div><h3>Formation</h3><p>Nos conseillers apprennent votre univers.</p></div>
+<div class="step rv"><div class="n">3</div><h3>Lancement</h3><p>Les appels sont pris en charge.</p></div>
+<div class="step rv"><div class="n">4</div><h3>Optimisation</h3><p>On améliore en continu.</p></div>
+</div>
+</section>
+
+<section id="tarifs">
+<h2 class="rv">Tarifs</h2><p class="sub rv">Sans engagement. Prix fictifs.</p>
+<div class="price">
+<div class="card rv"><h3>Starter</h3><div class="big">99€</div><ul><li>200 appels / mois</li><li>Horaires bureau</li><li>Rapport mensuel</li></ul><a class="btn" href="#" data-payer="starter" style="margin-top:20px;display:block">Choisir Starter</a></div>
+<div class="card hot rv"><h3>Pro</h3><div class="big">349€</div><ul><li>1000 appels / mois</li><li>7j/7</li><li>Reporting live</li></ul><a class="btn" href="#" data-payer="pro" style="margin-top:20px;display:block">Choisir Pro</a></div>
+<div class="card rv"><h3>Entreprise</h3><div class="big">1 499€</div><ul><li>Volume illimité</li><li>24h/24</li><li>Équipe dédiée</li></ul><a class="btn" href="#" data-payer="entreprise" style="margin-top:20px;display:block">Choisir Entreprise</a></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="rv">Parlons-en</h2><p class="sub rv">Réponse sous 1 heure.</p>
+<form class="rv" id="lead"><input id="fnom" placeholder="Votre nom" required><input id="ftel" type="tel" placeholder="Téléphone" required><input id="fent" placeholder="Entreprise (facultatif)"><label>Comment nous avez-vous connus ?</label>
+<select id="src" required>
+<option value="">— Choisissez —</option>
+<option>Recherche Google</option>
+<option>Réseaux sociaux</option>
+<option>Recommandation</option>
+<option>Publicité en ligne</option>
+<option>Comparateur</option>
+<option>Salon ou événement</option>
+<option>Autre</option>
+</select>
+<textarea id="fmsg" rows="4" placeholder="Votre besoin" required></textarea><button class="btn" type="submit">Être rappelé</button><p id="formok">Merci, votre demande est envoyée. Un conseiller vous rappelle sous une heure.</p></form>
+</section>
+
+<section id="pack" style="padding:80px 6%">
+  <h2 class="sec">Pack Entreprise — votre propre assistante</h2>
+  <p class="sub">Renseignez votre entreprise une fois. Léa répond ensuite à vos clients à partir de ces informations, sans rien inventer.</p>
+  <div class="fiche" id="fiche">
+    <div class="ligne-f"><label>Nom de l'entreprise</label><input id="f-nom" placeholder="Ex. Bleu Immo"></div>
+    <div class="ligne-f"><label>Activité</label><input id="f-act" placeholder="Ex. agence immobilière"></div>
+    <div class="ligne-f"><label>Téléphone</label><input id="f-tel" placeholder="Ex. 01 23 45 67 89"></div>
+    <div class="ligne-f"><label>Email</label><input id="f-mail" placeholder="Ex. contact@bleuimmo.fr"></div>
+    <div class="ligne-f"><label>Adresse</label><input id="f-adr" placeholder="Ex. 5 rue des Lilas, 33000 Bordeaux"></div>
+    <div class="ligne-f plein"><label>Horaires</label><input id="f-hor" placeholder="Ex. du lundi au vendredi, 9 h – 19 h"></div>
+    <div class="ligne-f plein"><label>Vos services (un par ligne)</label><textarea id="f-serv" rows="3" placeholder="Ex.&#10;Estimation de biens&#10;Visites accompagnées"></textarea></div>
+    <div class="ligne-f plein"><label>Vos offres — une par ligne, au format : Nom / Prix / Détails</label><textarea id="f-off" rows="3" placeholder="Ex.&#10;Essentiel / 500 euros par mois / 10 annonces&#10;Premium / 900 euros par mois / annonces illimitées"></textarea></div>
+    <div class="ligne-f plein"><label>Questions fréquentes — une par ligne, au format : Question / Réponse</label><textarea id="f-faq" rows="3" placeholder="Ex.&#10;Faites-vous des estimations gratuites ? / Oui, l'estimation est gratuite et sans engagement."></textarea></div>
+    <div class="ligne-f plein"><label>Engagement / résiliation</label><input id="f-eng" placeholder="Ex. sans engagement, résiliable à tout moment"></div>
+  </div>
+  <div class="bas-fiche">
+    <button class="btn" type="button" id="f-enr">Enregistrer et activer</button>
+    <button class="btn-fantome" type="button" id="f-reinit">Revenir à Allô Nova</button>
+    <span id="f-msg"></span>
+  </div>
+  <p class="divulg">Votre fiche est enregistrée dans ce navigateur. Pour la partager avec vos visiteurs, exportez-la et envoyez-la à votre hébergeur.</p>
+</section>
+<section id="ecrire-bloc" style="padding-bottom:0"><section class="ecrire" id="ecrire">
+  <h2 class="sec">Laissez votre avis</h2>
+  <p class="aide">Écrivez votre témoignage : il apparaît aussitôt dans la liste ci-dessous.</p>
+  <div class="grille-champs">
+    <input id="e-nom" placeholder="Votre nom" required>
+    <input id="e-poste" placeholder="Votre poste (facultatif)">
+    <input id="e-ent" placeholder="Votre entreprise (facultatif)">
+    <select id="e-dom"></select>
+    <select id="e-note">
+      <option value="5">★★★★★ 5 étoiles</option>
+      <option value="4">★★★★☆ 4 étoiles</option>
+      <option value="3">★★★☆☆ 3 étoiles</option>
+      <option value="2">★★☆☆☆ 2 étoiles</option>
+      <option value="1">★☆☆☆☆ 1 étoile</option>
+    </select>
+    <textarea id="e-txt" class="plein" rows="3" placeholder="Votre avis, dans vos mots" required></textarea>
+  </div>
+  <div class="bas">
+    <button type="button" id="e-envoyer">Publier mon avis</button>
+    <span id="e-msg"></span>
+  </div>
+</section></section>
+
+<section id="avis" data-avis="1" id="avis-sec"><h2 class="rv">Ils nous font confiance</h2><p class="sub rv">Avis vérifiés — démonstration (entreprise Allô Nova fictive)</p>
+<div class="tm"><div class="card rv"><div class="stars">★★★★★</div><p>« 14 »</p><small>Franck Mercier — Directeur, Mercier & Fils</small></div><div class="card rv"><div class="stars">★★★★★</div><p>« 21 »</p><small>Rachid Haddad — Directeur logistique, Atlas Fret</small></div><div class="card rv"><div class="stars">★★★★★</div><p>« 35 »</p><small>Pierre-Yves Le Goff — Président, Armor Nautic</small></div><p style="text-align:center;margin-top:28px"><a class="btn" href="#p-avis" data-annexe="avis">Voir tous les avis</a></p></div></section>
+<button class="fab" onclick="openCall()" aria-label="Appeler">📞</button>
+<div id="modal"><div class="ph">
+<div class="logo" style="justify-content:center"><i></i>Allô Nova</div>
+<div class="status" id="st">Composez le 01 23 45 67 89</div>
+<div class="scr" id="scr">01 23 45 67 89</div>
+<div id="dial"><div class="pad"></div></div>
+<div id="talk">
+<div class="avatar" style="width:70px;height:70px;margin:8px auto;font-size:1.8rem">🤖</div>
+<h3>Léa — Assistante IA</h3><div class="timer" id="ct">00:00</div><select class="vox" id="voxsel" title="Changer la voix" style="display:none"></select>
+<div class="wave" style="height:40px;margin:10px 0"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="chat" id="chat"></div>
+<div class="tin"><input id="ti" placeholder="Écrivez si pas de micro…"><button onclick="sendT()">➤</button></div>
+<div class="mic" id="mic"></div>
+</div>
+<div class="act"><button class="rd green" id="callb" onclick="startCall()">📞</button><button class="rd red" onclick="endCall()">✖</button></div>
+</div></div>
+
+
+<script id="moteur-src">
+let s=0;setInterval(()=>{s++;timer.textContent=String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0)},1000);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');
+x.target.querySelectorAll('[data-n]').forEach(c=>{let v=0,n=+c.dataset.n;const i=setInterval(()=>{v+=Math.ceil(n/50);if(v>=n){v=n;clearInterval(i)}c.textContent=v},30)})}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+let AC,ringT,callT,sec=0,rec,inCall=false,voice=null,name='';
+const modal_=document.getElementById('modal');
+function $(i){return document.getElementById(i)}
+const keys='123456789*0#'.split('');
+document.querySelector('.pad').innerHTML=keys.map(k=>'<button onclick="key(\''+k+'\')">'+k+'</button>').join('');
+function key(k){if(inCall)return;beep(600+keys.indexOf(k)*40,.08);const s=$('scr');s.textContent=(s.dataset.d?s.textContent:'')+k;s.dataset.d=1}
+function openCall(){modal_.classList.add('open')}
+function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function ring(){beep(440,.4);setTimeout(()=>beep(480,.4),0)}
+function startCall(){if(inCall)return;inCall=true;$('callb').style.display='none';$('st').textContent='Appel en cours…';
+let n=0;ring();ringT=setInterval(()=>{n++;ring();if(n==2){clearInterval(ringT);pickup()}},2000)}
+function pickup(){$('st').textContent='Connecté';$('dial').style.display='none';$('talk').style.display='block';$('scr').style.display='none';
+sec=0;callT=setInterval(()=>{sec++;$('ct').textContent=String(sec/60|0).padStart(2,0)+':'+String(sec%60).padStart(2,0)},1000);
+say((window.ENTREPRISE?window.ENTREPRISE.nom:"Allô Nova")+" bonjour, je suis Léa, l'assistante virtuelle. Je peux répondre à vos questions ou vous faire une démonstration du site. Que souhaitez-vous ?");chips(['Démo','Tarifs','Avis','Contact']);stage='offerDemo';initRec()}
+function add(c,t){const d=document.createElement('div');d.className=c;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e9}
+
+let VOX=[],voxSel=null;
+function loadVox(){VOX=(speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang));
+ const score=v=>{const n=v.name.toLowerCase();let s=0;
+  if(/natural|neural|online/.test(n))s+=100;
+  if(/google/.test(n))s+=60;
+  if(/denise|eloise|vivienne|brigitte|audrey|am[eé]lie|julie|marie|hortense|lea|l[eé]a|thomas/.test(n))s+=30;
+  if(/female|femme/.test(n))s+=10;
+  if(/henri|paul|claude|male|homme|maged|daniel|jean/.test(n))s-=40;
+  if(/fr-fr|fr_fr/i.test(v.lang))s+=5;if(v.localService===false)s+=5;return s};
+ VOX.sort((a,b)=>score(b)-score(a));
+ const sel=document.getElementById('voxsel');
+ if(sel){sel.innerHTML=VOX.map((v,i)=>'<option value="'+i+'">'+v.name.replace(/Microsoft |Google /,'')+'</option>').join('');
+  sel.style.display=VOX.length>1?'':'none';sel.onchange=()=>{voxSel=VOX[+sel.value];say("Voilà, c'est ma nouvelle voix. Vous la trouvez comment ?")}}
+}
+if('speechSynthesis' in window){loadVox();speechSynthesis.onvoiceschanged=loadVox}
+function humanize(t){return t.replace(/(\d+)\s?euros/g,'$1 euros').replace(/\b24 heures sur 24\b/g,'vingt-quatre heures sur vingt-quatre').replace(/ pour cent/g,' pour cent').replace(/Allô Nova/g,'Allo Nova').replace(/\bSAV\b/g,'S A V').replace(/\bRGPD\b/g,'R G P D')}
+function chunks(t){const parts=t.match(/[^.!?:;]+[.!?:;]?/g)||[t];const out=[];let cur='';
+ parts.forEach(p=>{if((cur+p).length<110)cur+=p;else{if(cur)out.push(cur);cur=p}});if(cur)out.push(cur);return out.map(s=>s.trim()).filter(Boolean)}
+function say(t,cb){add('ia',t);
+ if(!('speechSynthesis' in window)){if(cb)setTimeout(cb,4000);return}
+ speechSynthesis.cancel();const v=voxSel||VOX[0];const list=chunks(humanize(t));
+ modal_.classList.add('speaking');try{rec&&rec.stop()}catch(e){}
+ list.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';if(v)u.voice=v;
+  const q=/\?\s*$/.test(txt),ex=/!\s*$/.test(txt);
+  u.rate=0.96+Math.random()*0.08;                 // débit légèrement variable
+  u.pitch=(q?1.12:ex?1.08:1.02)+Math.random()*0.04; // intonation montante pour les questions
+  u.volume=1;
+  if(i==list.length-1)u.onend=()=>{modal_.classList.remove('speaking');if(cb)cb();try{inCall&&rec&&rec.start()}catch(e){}};
+  speechSynthesis.speak(u)})}
+function initRec(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){$('mic').textContent='Micro non supporté : utilisez le clavier (Chrome recommandé).';return}
+rec=new R();rec.lang='fr-FR';rec.onresult=e=>{const t=e.results[0][0].transcript;add('me',t);reply(t)};
+rec.onend=()=>{if(inCall&&!speechSynthesis.speaking)try{rec.start()}catch(e){}};
+$('mic').textContent='🎙️ Parlez, je vous écoute (autorisez le micro).'}
+function sendT(){const v=$('ti').value.trim();if(!v)return;$('ti').value='';add('me',v);reply(v)}
+$('ti').addEventListener('keydown',e=>{if(e.key=='Enter')sendT()});
+
+const KB=[
+ [/prix|tarif|cout|combien|abonnement|forfait|payer|paiement/,"Nous avons trois formules : Starter à 99 euros par mois pour 200 appels, Pro à 349 euros pour 1000 appels avec reporting en direct, et Entreprise à 1499 euros avec volume illimité et équipe dédiée. Toutes sont sans engagement. Je vous conseille Pro pour une PME. Voulez-vous une démo ?",['Démo','Starter','Passer commande']],
+ [/starter/,"Starter, c'est 99 euros par mois : 200 appels, horaires de bureau et un rapport mensuel. Idéal pour démarrer.",['Pro','Tarifs']],
+ [/\bpro\b/,"Le forfait Pro est à 349 euros par mois : 1000 appels, 7 jours sur 7 et reporting en direct. C'est notre formule la plus choisie.",['Entreprise','Démo']],
+ [/entreprise|illimite|sur mesure/,"Entreprise, à 1499 euros par mois : volume illimité, 24 heures sur 24 et une équipe dédiée formée à votre métier.",['Démo','Contact']],
+ [/horaire|ouvert|disponib|24|week/,"Nos conseillers sont disponibles 24 heures sur 24, 7 jours sur 7 avec les formules Pro et Entreprise. Le Starter couvre les horaires de bureau.",['Tarifs']],
+ [/langue|anglais|espagnol|allemand|arabe|multilingue/,"Nous gérons cinq langues : français, anglais, espagnol, allemand et arabe, avec des conseillers natifs.",['Services']],
+ [/delai|rapide|combien de temps|mise en place|demarrer|lancement|72/,"Vous êtes opérationnel en 72 heures : brief, formation des conseillers, lancement puis optimisation continue.",['Démo']],
+ [/entrant|standard|reception/,"Pour les appels entrants, nous assurons le standard, le support client, la prise de rendez-vous et le SAV, avec un temps d'attente moyen de 12 secondes.",['Sortants','Démo']],
+ [/sortant|prospection|relance|enquete|demarchage/,"Pour les appels sortants : prospection, relances d'impayés, enquêtes de satisfaction. Vos scripts sont validés avec vous avant le lancement.",['Entrants']],
+ [/reporting|statistique|tableau|rapport|suivi|donnee/,"Le reporting live affiche en temps réel le volume d'appels, le taux de décroché et la satisfaction. Vous recevez aussi une analyse chaque semaine.",['Démo']],
+ [/securit|rgpd|donnees personnelles|confidential|enregistr/,"Vos données sont hébergées en Europe, conformes au RGPD, et les enregistrements sont chiffrés. Un accord de confidentialité est signé avec chaque conseiller.",['Tarifs']],
+ [/resili|engagement|annul|contrat/,"Aucun engagement : vous pouvez résilier à tout moment, directement depuis votre espace.",['Tarifs']],
+ [/avis|client|reference|temoign|confiance/,"Nous travaillons avec VoltaShop, Bleu Immo, Medilia, Orbit Bank et Natura Plus. Notre satisfaction client est de 98 pour cent.",['Démo']],
+ [/essai|gratuit|tester/,"Je peux vous faire une démonstration guidée tout de suite, ou un conseiller peut organiser un essai. Souhaitez-vous la démo ?",['Démo']],
+ [/jeu|jouer/,"Je n'ai pas de jeu à vous proposer pendant l'appel. Mais je peux vous faire visiter le site !",['Démo']],
+ [/contact|rappel|rdv|rendez|humain|conseiller|parler a quelqu/,"Bien sûr. Laissez votre numéro dans le formulaire en bas de page : un conseiller humain vous rappelle sous une heure. Je vous y emmène.",['__contact']],
+ [/avis|temoignage|ils disent|clients satisfaits|note moyenne|reclamation des clients/,"Nous avons 21 avis clients dans sept secteurs, avec une note moyenne de 4,8 sur 5. Je vous les ouvre tout de suite.",['__avis']],
+ [/robot|\bia\b|intelligence|vrai|humain ou/,"Je suis Léa, l'assistante virtuelle d'Allô Nova. Je réponds à vos questions et je peux vous passer un conseiller humain.",['Démo']],
+ [/commande|acheter|souscrire|choisir|inscri/,"Parfait ! Je vous emmène sur la page de paiement du forfait Pro. Vous pourrez changer de forfait sur la page.",['__buy']],
+ [/service|faites|proposez|activite|entreprise|presentez/,"Allô Nova prend en charge vos appels entrants et sortants, en cinq langues, avec reporting en direct. Je peux vous le montrer en démonstration.",['Démo','Tarifs']],
+ [/probleme|souci|panne|aide|support/,"Je suis désolée pour ce désagrément. Décrivez-moi le problème en une phrase, ou je transmets votre demande à un conseiller.",['Contact']],
+ [/merci|au revoir|a bientot|bye|raccroche|c'est tout|ca sera tout/,"Merci de votre appel, excellente journée !",['__end']],
+ [/bonjour|salut|allo|hello|coucou/,"Bonjour ! Je peux vous présenter nos services, détailler les tarifs, ou vous faire une démonstration du site.",['Démo','Tarifs','Services']]
+];
+const DEMO=[
+ ['#services',"Voici nos services : appels entrants, appels sortants, multilingue et reporting en direct. Et ce qui compte le plus, ce sont nos clients : je vous fais descendre voir leurs avis tout de suite."],
+ ['#avis-sec',"Voici nos avis clients : 21 témoignages dans sept secteurs, note moyenne 4,8 sur 5. Vous pouvez aussi laisser le vôtre juste en bas."],
+ ['.stats',"Quelques chiffres : 98 pour cent de satisfaction, disponibilité 24 heures sur 24, 12 secondes d'attente moyenne et 350 conseillers."],
+ ['#process',"Le fonctionnement : un brief, la formation des conseillers, le lancement, puis l'optimisation continue. Vous êtes opérationnel en 72 heures."],
+ ['#tarifs',"Et voici les tarifs : Starter à 99 euros, Pro à 349 euros, Entreprise à 1499 euros. Cliquez sur un forfait pour accéder au paiement sécurisé."],
+ ['#contact',"Enfin, ce formulaire permet d'être rappelé par un conseiller en moins d'une heure."]
+];
+let demoOn=false,stage='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function chips(a){const old=document.querySelector('.chips');if(old)old.remove();if(!a||!a.length)return;
+ const d=document.createElement('div');d.className='chips';
+ a.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{add('me',l);reply(l)};d.appendChild(b)});
+ $('chat').appendChild(d);$('chat').scrollTop=1e9}
+function hl(sel){document.querySelectorAll('.demo-hl').forEach(e=>e.classList.remove('demo-hl'));const e=document.querySelector(sel);
+ if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('demo-hl')}}
+function startDemo(){demoOn=true;modal_.classList.add('mini');
+ say("Avec plaisir, je vous fais visiter le site en cinq étapes. Suivez-moi !",()=>demoStep(0))}
+function demoStep(i){if(!demoOn)return;
+ if(i>=DEMO.length){demoOn=false;hl('body');window.scrollTo({top:0,behavior:'smooth'});modal_.classList.remove('mini');
+  say("Voilà, c'est la fin de la démonstration. Avez-vous des questions, ou souhaitez-vous passer commande ?");chips(['Tarifs','Passer commande','Contact']);return}
+ hl(DEMO[i][0]);say(DEMO[i][1],()=>setTimeout(()=>demoStep(i+1),600))}
+function stopDemo(){demoOn=false;modal_.classList.remove('mini');document.querySelectorAll('.demo-hl').forEach(e=>e.classList.remove('demo-hl'))}
+function reply(t){const s=norm(t);stopDemoIfAsked(s);let r=null,c=null;
+ // 1) moteur par entreprise (fiche window.ENTREPRISE) : prioritaire
+ if(window.MOTEUR && !demoOn){const rep=window.MOTEUR.repond(t,name);
+  if(rep && !/^\s*$/.test(rep)){const basse=rep.toLowerCase();
+   let cc=null;
+   if(/prix|tarif|offre|euros/.test(basse))cc=['Démo','Contact','Services'];
+   else if(/conseiller|rappel|rappelle|email|téléphone/.test(basse))cc=['Démo','Tarifs'];
+   else if(/démonstration|démo|essai/.test(basse))cc=['Tarifs','Contact'];
+   setTimeout(()=>say(rep),500);chips(cc);return}}
+ if(demoOn&&!/stop|arrete|pause|question|attends|attendez/.test(s))return;
+ if(/stop|arrete|pause|attends|attendez/.test(s)&&demoOn){stopDemo();speechSynthesis.cancel();setTimeout(()=>say("Pas de souci, j'arrête la démo. Que voulez-vous savoir ?"),300);chips(['Tarifs','Services']);return}
+ const m=s.match(/(?:je m'appelle|moi c'est|mon prenom est|je suis) ([a-z-]+)/);
+ if(m&&!/interesse|cherche|a la|un |une /.test(m[1])){name=m[1][0].toUpperCase()+m[1].slice(1);r="Enchantée "+name+" ! Que puis-je faire pour vous : une démo, les tarifs, ou une question ?";c=['Démo','Tarifs']}
+ else if(/\bdemo|demonstration|montre|visite|presente le site|fais voir/.test(s)){setTimeout(startDemo,400);return}
+ else if(stage=='offerDemo'&&/^(oui|ok|d'accord|vas-y|allez|bien sur|volontiers)/.test(s)){stage='';setTimeout(startDemo,400);return}
+ else{for(const k of KB){if(k[0].test(s)){r=k[1];c=k[2];break}}}
+ if(!r){r="Je n'ai pas bien saisi"+(name?', '+name:'')+". Je peux vous parler des services, des tarifs, des horaires, de la sécurité, ou vous faire une démonstration du site.";c=['Démo','Tarifs','Services','Contact']}
+ stage=(c&&c.includes('Démo'))?'offerDemo':'';
+ let act=null;if(c&&c[0]=='__end'){act='end';c=null}else if(c&&c[0]=='__contact'){act='contact';c=null}else if(c&&c[0]=='__buy'){act='buy';c=null}else if(c&&c[0]=='__avis'){act='avis';c=null}
+ setTimeout(()=>{say(r,()=>{if(act=='end')setTimeout(endCall,500);
+  if(act=='contact'){modal_.classList.add('mini');hl('#contact')}
+  if(act=='buy')setTimeout(()=>ouvrirAnnexe('checkout'),1200);
+  if(act=='avis')setTimeout(()=>ouvrirAnnexe('avis'),1200)});chips(c)},600)}
+function stopDemoIfAsked(){}
+function endCall(){stopDemo();inCall=false;clearInterval(ringT);clearInterval(callT);try{speechSynthesis.cancel();rec&&rec.stop()}catch(e){}
+modal_.classList.remove('open','speaking','mini');setTimeout(()=>{$('dial').style.display='';$('talk').style.display='none';$('scr').style.display='';$('scr').textContent='01 23 45 67 89';delete $('scr').dataset.d;$('callb').style.display='';$('st').textContent='Composez le 01 23 45 67 89';$('chat').innerHTML='';$('ct').textContent='00:00'},300)}
+document.querySelectorAll('a.btn[href="#contact"]').forEach(a=>{if(a.textContent.includes('appeler'))a.onclick=e=>{e.preventDefault();openCall()}});
+
+const LEAD='https://formspree.io/f/mwlbeone'; // Collez ici votre adresse Formspree, ex: https://formspree.io/f/abc12345
+(function(){
+ var f=document.getElementById('lead');if(!f)return;
+ f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var b=f.querySelector('button'),t=b.textContent;
+  b.disabled=true;b.textContent='Envoi…';
+  var d={nom:fnom.value,tel:ftel.value,entreprise:fent.value,origine:src.value,besoin:fmsg.value,page:location.href};
+  if(LEAD){
+   try{
+    var r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+    if(!r.ok){throw new Error('erreur '+r.status)}
+   }catch(err){
+    b.disabled=false;b.textContent=t;
+    alert('Envoi impossible : '+err.message+'. Appelez-nous directement.');
+    return;
+   }
+  }else{
+   console.log('Demande non envoyee (adresse LEAD vide) :',d);
+  }
+  document.getElementById('formok').style.display='block';
+  f.querySelectorAll('input,textarea,select').forEach(function(x){x.value=''});
+  b.textContent=t;b.disabled=false;
+ });
+})();
+</script>
+</main>
+<style>%s
+/* ===== Mentions legales discretes (facon apple.com) ===== */
+section#legal-fin{text-align:center!important;padding:24px 6% 42px!important;font-size:.72rem!important;
+ line-height:1.9!important;color:#6f6f96!important;background:transparent!important;border-top:1px solid #25255a!important;margin-top:40px!important}
+section#legal-fin .legal-titre{margin:0 0 10px!important;color:#6f6f96!important;font-size:.72rem!important}
+section#legal-fin .legal-liens{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+ align-items:center!important;gap:0 4px!important;margin:0 0 10px!important;padding:0!important}
+section#legal-fin .legal-liens a{color:#8a8ab8!important;font-size:.72rem!important;white-space:nowrap!important;
+ background:none!important;border:0!important;transition:.25s}
+section#legal-fin .legal-liens a:hover{color:#00e0c6!important;text-decoration:underline!important}
+section#legal-fin .legal-liens a+a{padding-left:9px!important;border-left:1px solid #3a3a6b!important}
+section#legal-fin .legal-copy{margin:0!important;color:#5d5d84!important;font-size:.7rem!important}
+
+.fiche{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto 24px}
+.ligne-f{display:flex;flex-direction:column;gap:6px}
+.ligne-f.plein{grid-column:1/-1}
+.ligne-f label{color:var(--m2);font-size:.85rem}
+.fiche input,.fiche textarea{padding:14px;border-radius:12px;border:1px solid #2d2d6b;background:#0f0f2c;color:var(--t);font:inherit;resize:vertical}
+.fiche input:focus,.fiche textarea:focus{outline:2px solid var(--a)}
+.bas-fiche{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.btn-fantome{border:1px solid #2d2d6b;background:transparent;color:var(--m2);border-radius:50px;padding:14px 24px;cursor:pointer;font:inherit}
+.btn-fantome:hover{border-color:var(--a);color:var(--t)}
+#f-msg{color:var(--b);font-weight:600;font-size:.9rem}
+.divulg{color:#7d7da8;font-size:.8rem;text-align:center;margin-top:20px}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}}
+</style>
+</div>
+<section class="annexe" id="p-avis" hidden>
+
+<div class="wrap">
+<div class="entete">
+<h1>Ils nous confient leurs appels</h1>
+<p>21 avis de clients accompagnés dans sept secteurs d'activité, du e-commerce à la santé en passant par l'industrie et le tourisme.</p>
+</div>
+<p class="avis-demo"><strong>Page de démonstration.</strong> Allô Nova est une entreprise fictive et ces avis ont été rédigés pour la maquette. Sur un site réel, seuls de véritables avis clients doivent figurer ici.</p>
+<div class="bandeau">
+<div class="note-boite">
+  <div class="n">4.8</div>
+  <div class="st">★★★★★</div>
+  <small>sur 21 avis</small>
+  <div class="barre"><i data-w="76"></i></div>
+  <small>76 %% recommandent Allô Nova</small>
+</div>
+<div class="repartition">
+  <h2>Répartition des notes</h2>
+  <div class="ligne"><span class="lab">5 ★</span><div class="tr"><div class="fi" data-w="76"></div></div><span class="nb">16</span></div><div class="ligne"><span class="lab">4 ★</span><div class="tr"><div class="fi" data-w="24"></div></div><span class="nb">5</span></div><div class="ligne"><span class="lab">3 ★</span><div class="tr"><div class="fi" data-w="0"></div></div><span class="nb">0</span></div><div class="ligne"><span class="lab">2 ★</span><div class="tr"><div class="fi" data-w="0"></div></div><span class="nb">0</span></div><div class="ligne"><span class="lab">1 ★</span><div class="tr"><div class="fi" data-w="0"></div></div><span class="nb">0</span></div>
+</div>
+</div>
+<div class="puces" id="puces"><button class="on" data-dom="all">✨ Tous les avis</button><button data-dom="E-commerce">🛒 E-commerce</button><button data-dom="Santé">🩺 Santé</button><button data-dom="Immobilier">🏠 Immobilier</button><button data-dom="Banque et assurance">🏦 Banque et assurance</button><button data-dom="Industrie et BTP">🏗️ Industrie et BTP</button><button data-dom="Tourisme et hôtellerie">✈️ Tourisme et hôtellerie</button><button data-dom="Services aux entreprises">💼 Services aux entreprises</button></div>
+<div class="grille" id="grille"><article class="rev" data-dom="E-commerce"><header><div class="av">CM</div><div><strong>Claire Meunier</strong><span>Directrice relation client · VoltaShop</span></div><div class="badge">🛒</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nos clients ne patientent plus jamais. Le taux de décroché est passé de 71 à 99 % en un mois, et les commandes annulées ont chuté avec. »</p><footer><span>il y a 61 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="E-commerce"><header><div class="av">LB</div><div><strong>Laura Bianchi</strong><span>Responsable e-commerce · Bella Casa</span></div><div class="badge">🛒</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Les pics du Black Friday ont été absorbés sans embaucher. Allô Nova a doublé son équipe sur nos créneaux, sans que je demande rien. »</p><footer><span>il y a 75 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="E-commerce"><header><div class="av">HD</div><div><strong>Hugo Delaunay</strong><span>Fondateur · Studio Pixel</span></div><div class="badge">🛒</div></header><div class="stars">★★★★☆<b>4/5</b></div><p>« Très bon suivi des commandes et des retours. Le premier mois a demandé quelques ajustements de scripts, puis tout a roulé. »</p><footer><span>il y a 63 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Santé"><header><div class="av">SL</div><div><strong>Sophie Laurent</strong><span>Directrice des opérations · Medilia</span></div><div class="badge">🩺</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« La prise de rendez-vous par téléphone a réduit nos absences de 30 %. L&#x27;accueil des patients est plus calme, plus humain. »</p><footer><span>il y a 61 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Santé"><header><div class="av">NT</div><div><strong>Nadia Toumi</strong><span>Responsable clientèle · Clinique Avicenne</span></div><div class="badge">🩺</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nos conseillers connaissent les protocoles d&#x27;accueil et les règles de confidentialité. C&#x27;était notre condition, elle est tenue. »</p><footer><span>il y a 69 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Santé"><header><div class="av">DV</div><div><strong>Dr. Anne Vasseur</strong><span>Médecin coordinatrice · Cabinet Vasseur</span></div><div class="badge">🩺</div></header><div class="stars">★★★★☆<b>4/5</b></div><p>« Efficace et discret. J&#x27;aurais aimé un créneau dédié aux urgences, cela a été mis en place au deuxième mois. »</p><footer><span>il y a 79 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Immobilier"><header><div class="av">KB</div><div><strong>Karim Belkacem</strong><span>Directeur général · Bleu Immo</span></div><div class="badge">🏠</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nous avons doublé nos prises de rendez-vous en deux mois. Les conseillers qualifient les demandes mieux que notre ancien standard. »</p><footer><span>il y a 28 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Immobilier"><header><div class="av">AD</div><div><strong>Amélie Dupuis</strong><span>Gérante · Les Jardins d&#x27;Amélie</span></div><div class="badge">🏠</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Chaque appel est tracé et rappelé. Nous ne perdons plus une seule demande de visite le week-end. »</p><footer><span>il y a 27 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Immobilier"><header><div class="av">FM</div><div><strong>Franck Mercier</strong><span>Directeur · Mercier &amp; Fils</span></div><div class="badge">🏠</div></header><div class="stars">★★★★☆<b>4/5</b></div><p>« Bon rapport qualité-prix. La montée en charge a pris une semaine de plus que prévu, mais la qualité a suivi. »</p><footer><span>il y a 69 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Banque et assurance"><header><div class="av">TP</div><div><strong>Thomas Perrin</strong><span>Responsable support · Orbit Bank</span></div><div class="badge">🏦</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Le service est conforme aux exigences de notre secteur : enregistrements chiffrés, traçabilité, discours validé par la conformité. »</p><footer><span>il y a 64 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Banque et assurance"><header><div class="av">IR</div><div><strong>Inès Roubert</strong><span>Directrice marketing · Vif Energie</span></div><div class="badge">🏦</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nos relances d&#x27;impayés ont récupéré un tiers des sommes en retard en six semaines. Sans un seul appel agressif. »</p><footer><span>il y a 27 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Banque et assurance"><header><div class="av">MO</div><div><strong>Marc Olivier</strong><span>Directeur informatique · Novatek Systèmes</span></div><div class="badge">🏦</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« L&#x27;intégration avec notre CRM a été faite proprement. Les données remontent en temps réel, sans double saisie. »</p><footer><span>il y a 16 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Industrie et BTP"><header><div class="av">PG</div><div><strong>Pierre-Yves Le Goff</strong><span>Président · Armor Nautic</span></div><div class="badge">🏗️</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nos clients professionnels appellent tôt le matin. Allô Nova couvre ce créneau mieux que nous ne l&#x27;avons jamais fait. »</p><footer><span>il y a 61 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Industrie et BTP"><header><div class="av">GS</div><div><strong>Grégoire Salmon</strong><span>Fondateur · Pure Ride</span></div><div class="badge">🏗️</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Le support technique de premier niveau est bien tenu. Un tiers des tickets se règlent au téléphone, sans intervention de nos ingénieurs. »</p><footer><span>il y a 42 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Industrie et BTP"><header><div class="av">RH</div><div><strong>Rachid Haddad</strong><span>Directeur logistique · Atlas Fret</span></div><div class="badge">🏗️</div></header><div class="stars">★★★★☆<b>4/5</b></div><p>« Réactif sur les urgences transport. Une étoile en moins pour le délai de mise en place, plus long que les 72 heures annoncées. »</p><footer><span>il y a 22 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Tourisme et hôtellerie"><header><div class="av">MS</div><div><strong>Marta Silva</strong><span>Head of Customer Care · Iberia Foods</span></div><div class="badge">✈️</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Quatre langues couvertes du jour au lendemain. Nos clients étrangers sont surpris d&#x27;être accueillis dans leur langue. »</p><footer><span>il y a 15 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Tourisme et hôtellerie"><header><div class="av">ÉM</div><div><strong>Élodie Marchand</strong><span>Responsable réservations · Maison Lumière</span></div><div class="badge">✈️</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Nous travaillons en décalage horaire. La couverture 24 heures sur 24 nous a ouvert deux nouveaux marchés. »</p><footer><span>il y a 72 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Tourisme et hôtellerie"><header><div class="av">JF</div><div><strong>Julien Ferrand</strong><span>Directeur commercial · Cabéa Logistics</span></div><div class="badge">✈️</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Les annulations de dernière minute sont rattrapées en direct. Le taux de remplissage a gagné huit points cet été. »</p><footer><span>il y a 9 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Services aux entreprises"><header><div class="av">NP</div><div><strong>Nicolas Petit</strong><span>COO · Teligram</span></div><div class="badge">💼</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Le reporting en direct a changé notre pilotage. On voit enfin nos pics d&#x27;appels et on ajuste nos effectifs en conséquence. »</p><footer><span>il y a 80 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Services aux entreprises"><header><div class="av">AB</div><div><strong>Aïcha Benali</strong><span>Fondatrice · Natura+</span></div><div class="badge">💼</div></header><div class="stars">★★★★★<b>5/5</b></div><p>« Externaliser notre standard nous a libéré deux postes. Ces deux personnes vendent désormais au lieu de décrocher. »</p><footer><span>il y a 54 jours</span><span class="ok">✔ Avis vérifié</span></footer></article><article class="rev" data-dom="Services aux entreprises"><header><div class="av">SK</div><div><strong>Sandra Koffi</strong><span>Responsable qualité · Afri Senteurs</span></div><div class="badge">💼</div></header><div class="stars">★★★★☆<b>4/5</b></div><p>« Les enquêtes de satisfaction sortantes nous ramènent des notes que nous n&#x27;arrivions jamais à collecter. Dommage que l&#x27;application mobile manque. »</p><footer><span>il y a 61 jours</span><span class="ok">✔ Avis vérifié</span></footer></article></div>
+</div>
+<div class="pied">
+<span>Allô Nova — entreprise fictive, site de démonstration</span>
+<nav><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a> · <a href="#accueil">Accueil</a></nav>
+</div>
+</section><section class="annexe" id="p-checkout" hidden><div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Paiement</h1></div><a class="logo" href="#accueil" style="color:var(--t)"><i></i>Allô Nova</a>
+<div class="wrap" id="main">
+<div class="box">
+<p class="sub">Finalisez votre abonnement en quelques secondes.</p>
+<label>Email</label><input id="email" type="email" placeholder="vous@entreprise.fr">
+<label>Nom complet</label><input id="nom" placeholder="Prénom Nom">
+<h2>Moyen de paiement</h2>
+<div class="tabs">
+<button class="tab on" data-m="card">💳 Carte</button>
+<button class="tab" data-m="paypal">🅿️ PayPal</button>
+<button class="tab" data-m="apple"> Apple Pay</button>
+</div>
+<div id="cardf">
+<label>Numéro de carte</label><input id="num" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19">
+<div class="row"><div><label>Expiration</label><input id="exp" placeholder="MM/AA" maxlength="5"></div><div><label>CVC</label><input id="cvc" placeholder="123" maxlength="4"></div></div>
+</div>
+<p class="sub" id="alt" style="display:none;margin-top:16px"></p>
+<button class="btn" id="pay">Payer</button>
+<p class="lock">🔒 Paiement chiffré · Mode test, aucun débit réel</p>
+</div>
+<div class="box">
+<h2 style="margin-top:0">Votre commande</h2>
+<div class="plans" id="plans"></div>
+<div class="line"><span id="pname"></span><span id="pprice"></span></div>
+<div class="line"><span>TVA (20 %) incluse</span><span id="tva"></span></div>
+<div class="line total"><span>Total / mois</span><span id="tot"></span></div>
+<p class="lock" style="text-align:left;margin-top:16px">✔ Sans engagement &nbsp; ✔ Résiliable à tout moment &nbsp; ✔ Mise en route sous 72 h</p>
+</div>
+</div>
+<div class="box" id="done"><div class="ck">✅</div><p class="sub" id="dmsg"></p><a href="#accueil">← Retour au site</a></div>
+<script>
+const P={starter:['Starter',99],pro:['Pro',349],entreprise:['Entreprise',1499]};
+const $=i=>document.getElementById(i);
+let plan=new URLSearchParams(location.search).get('plan');if(!P[plan])plan='pro';
+let method='card';
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2})+' €';
+function render(){const [n,p]=P[plan];$('pname').textContent='Forfait '+n;$('pprice').textContent=eur(p/1.2);$('tva').textContent=eur(p-p/1.2);$('tot').textContent=eur(p);
+$('plans').innerHTML=Object.keys(P).map(k=>'<a href="?plan='+k+'" class="'+(k==plan?'on':'')+'">'+P[k][0]+'</a>').join('');
+$('pay').textContent='Payer '+eur(p)}
+render();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');method=t.dataset.m;
+$('cardf').style.display=method=='card'?'':'none';const a=$('alt');a.style.display=method=='card'?'none':'';
+a.textContent=method=='paypal'?'Vous serez redirigé vers PayPal pour valider le paiement.':'Validez avec Face ID / Touch ID sur votre appareil Apple.'});
+$('num').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+$('exp').oninput=e=>{let v=e.target.value.replace(/\D/g,'');if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v};
+$('pay').onclick=async()=>{
+ if(!/\S+@\S+\.\S+/.test($('email').value))return alert('Entrez un email valide.');
+ if(method=='card'&&($('num').value.replace(/\s/g,'').length<16||$('exp').value.length<5||$('cvc').value.length<3))return alert('Vérifiez les informations de carte.');
+ const b=$('pay');b.disabled=true;b.innerHTML='<span class="spin"></span>Traitement…';
+ // 1) Serveur Stripe disponible : redirection vers Stripe Checkout
+ try{const r=await fetch('/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,email:$('email').value})});
+  const d=await r.json();if(d.url){location.href=d.url;return}}catch(e){}
+ // 2) Sinon : mode démo (simulation)
+ setTimeout(()=>{$('main').style.display='none';$('done').style.display='block';
+ $('dmsg').textContent='Merci ! Reçu (simulation) envoyé à '+$('email').value+' pour le forfait '+P[plan][0]+'.'},1800)};
+</script></section><section class="annexe" id="p-mentions-legales" hidden><span id="mentions"></span> hidden><div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Mentions légales</h1></div><a class="logo" href="#accueil"><i></i>Allô Nova</a>
+
+<p class="crumb">Dernière mise à jour : décembre 2026</p>
+<div class="lg">
+<div class="warn"><strong>Allô Nova est une entreprise fictive.</strong> Cette page fait partie d'une maquette de démonstration : les champs entre crochets doivent être remplacés par les informations réelles avant toute mise en ligne, et les textes jurisprudents vérifiés par un professionnel du droit.</div>
+
+<div class="toc"><a href="#editeur">Éditeur</a><a href="#hebergeur">Hébergeur</a><a href="#pi">Propriété intellectuelle</a><a href="#resp">Responsabilité</a><a href="#liens">Liens</a></div>
+<h2 id="editeur">1. Éditeur du site</h2>
+<p>Le site allonova.fr est édité par <strong>Allô Nova SAS</strong>, société par actions simplifiée au capital de [montant] euros, immatriculée au registre du commerce et des sociétés de [ville] sous le numéro [SIREN], dont le siège social est situé [adresse complète].</p>
+<ul>
+<li>Numéro de TVA intracommunautaire : [FR00000000000]</li>
+<li>Directeur de la publication : [Prénom Nom]</li>
+<li>Téléphone : [numéro] — Email : [adresse]</li>
+<li>Autorisation d'exercice d'activité : [numéro, si applicable]</li>
+</ul>
+<h2 id="hebergeur">2. Hébergeur</h2>
+<p>Le site est hébergé par [Nom de l'hébergeur], [adresse], téléphone [numéro].</p>
+<h2 id="pi">3. Propriété intellectuelle</h2>
+<p>L'ensemble des contenus du site (textes, images, logos, éléments graphiques, code) est protégé par le droit d'auteur et demeure la propriété exclusive d'Allô Nova SAS ou de ses partenaires. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.</p>
+<h2 id="resp">4. Responsabilité</h2>
+<p>Allô Nova s'efforce d'assurer l'exactitude des informations publiées, sans pouvoir garantir qu'elles soient exemptes d'erreur. La société ne saurait être tenue responsable des dommages indirects résultant de l'utilisation du site.</p>
+<h2 id="liens">5. Liens hypertextes</h2>
+<p>La mise en place de liens vers ce site est autorisée sous réserve qu'ils ne portent pas atteinte à l'image d'Allô Nova. Allô Nova n'est pas responsable du contenu des sites tiers vers lesquels elle renvoie.</p>
+<h2>6. Droit applicable</h2>
+<p>Le présent site est soumis au droit français. En cas de litige, les tribunaux de [ville] seront seuls compétents.</p>
+
+</div></section><section class="annexe" id="p-confidentialite" hidden><span id="confidentialite"></span> hidden><div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Politique de confidentialité</h1></div><a class="logo" href="#accueil"><i></i>Allô Nova</a>
+
+<p class="crumb">Dernière mise à jour : décembre 2026</p>
+<div class="lg">
+<div class="warn"><strong>Allô Nova est une entreprise fictive.</strong> Cette page fait partie d'une maquette de démonstration : les champs entre crochets doivent être remplacés par les informations réelles avant toute mise en ligne, et les textes jurisprudents vérifiés par un professionnel du droit.</div>
+
+<div class="toc"><a href="#pconf-resp">Responsable</a><a href="#donnees">Données collectées</a><a href="#finalites">Finalités</a><a href="#duree">Durées</a><a href="#droits">Vos droits</a><a href="#cnil">Réclamation</a></div>
+<h2 id="pconf-resp">1. Responsable du traitement</h2>
+<p>Le responsable du traitement est Allô Nova SAS, [adresse], joignable à [adresse email] ou par téléphone au [numéro]. Le délégué à la protection des données est [Prénom Nom], [email].</p>
+<h2 id="donnees">2. Données collectées</h2>
+<p>Nous collectons uniquement les données que vous nous transmettez :</p>
+<ul>
+<li>via le formulaire « Parlons-en » : nom, numéro de téléphone, entreprise (facultatif), origine de la prise de contact, contenu du message ;</li>
+<li>via la page de paiement : adresse email, nom, et les informations de paiement traitées exclusivement par Stripe, que nous ne stockons jamais ;</li>
+<li>automatiquement : adresse IP, type de navigateur, pages consultées, si la mesure d'audience est activée.</li>
+</ul>
+<h2 id="finalites">3. Pourquoi nous les utilisons</h2>
+<ul>
+<li>Traiter votre demande de rappel et y répondre — base légale : votre consentement.</li>
+<li>Exécuter le contrat de service souscrit — base légale : l'exécution du contrat.</li>
+<li>Satisfaire nos obligations comptables et légales — base légale : l'obligation légale.</li>
+<li>Améliorer le site — base légale : notre intérêt légitime.</li>
+</ul>
+<p>Vos données ne sont jamais vendues ni cédées à des tiers à des fins publicitaires.</p>
+<h2 id="duree">4. Combien de temps</h2>
+<ul>
+<li>Demandes de contact non abouties : 12 mois à compter du dernier échange.</li>
+<li>Données clients : durée de la relation contractuelle, puis 5 ans pour les documents comptables.</li>
+<li>Enregistrements d'appels : [durée à définir, par exemple 6 mois], pour la qualité et la formation.</li>
+</ul>
+<h2 id="droits">5. Vos droits</h2>
+<p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. Pour l'exercer, écrivez à [adresse email] en précisant votre demande. Une réponse vous sera apportée dans un délai d'un mois. Vous pouvez également définir des directives sur le sort de vos données après votre décès.</p>
+<h2 id="cnil">6. Réclamation</h2>
+<p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou en ligne sur cnil.fr.</p>
+<h2>7. Transferts hors Union européenne</h2>
+<p>[Certains prestataires peuvent être situés hors UE. Si c'est le cas, précisez les garanties : clauses contractuelles types, décision d'adéquation.]</p>
+
+</div></section><section class="annexe" id="p-cgv" hidden><span id="cgv"></span><div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Conditions générales de vente</h1></div><a class="logo" href="#accueil"><i></i>Allô Nova</a>
+
+<p class="crumb">Dernière mise à jour : décembre 2026</p>
+<div class="lg">
+<div class="warn"><strong>Allô Nova est une entreprise fictive.</strong> Cette page fait partie d'une maquette de démonstration : les champs entre crochets doivent être remplacés par les informations réelles avant toute mise en ligne, et les textes jurisprudents vérifiés par un professionnel du droit.</div>
+
+<div class="toc"><a href="#objet">Objet</a><a href="#prix">Prix</a><a href="#paiement">Paiement</a><a href="#retract">Rétractation</a><a href="#resil">Résiliation</a><a href="#litige">Litiges</a></div>
+<h2 id="objet">1. Objet</h2>
+<p>Les présentes conditions régissent la vente des prestations de centre d'appels proposées par Allô Nova SAS à ses clients professionnels. Elles s'appliquent à toute commande passée sur le site.</p>
+<h2 id="offres">2. Offres et engagement</h2>
+<ul>
+<li><strong>Starter</strong> : 99 € par mois — 200 appels, horaires de bureau, rapport mensuel.</li>
+<li><strong>Pro</strong> : 349 € par mois — 1 000 appels, service 7 jours sur 7, reporting en direct.</li>
+<li><strong>Entreprise</strong> : 1 499 € par mois — volume illimité, service 24 heures sur 24, équipe dédiée.</li>
+</ul>
+<p>Les offres sont mensuelles, sans engagement de durée, sauf mention contraire au contrat. Les prix sont exprimés en euros, toutes taxes comprises.</p>
+<h2 id="prix">3. Prix et facturation</h2>
+<p>Le prix applicable est celui affiché au moment de la commande. Allô Nova se réserve le droit de modifier ses tarifs, toute modification prenant effet au renouvellement suivant, avec un préavis de 30 jours.</p>
+<h2 id="paiement">4. Paiement</h2>
+<p>Le paiement est effectué par carte bancaire ou par PayPal via la plateforme sécurisée Stripe. Aucune donnée de carte n'est conservée par Allô Nova. Le service débute après confirmation du paiement.</p>
+<h2 id="retract">5. Droit de rétractation</h2>
+<p>Les prestations étant destinées à des professionnels dans le cadre de leur activité, le droit de rétractation prévu pour les consommateurs ne s'applique pas. Lorsque le client est un consommateur, il dispose de 14 jours à compter de la commande pour se rétracter, sauf si la prestation a commencé avec son accord exprès.</p>
+<h2 id="resil">6. Résiliation</h2>
+<p>Le client peut résilier à tout moment depuis son espace client ou par email, avec effet à la fin du mois en cours. Allô Nova peut résilier en cas de manquement grave, après mise en demeure restée sans effet pendant 15 jours.</p>
+<h2 id="litige">7. Litiges et médiation</h2>
+<p>En cas de litige, une solution amiable sera recherchée en priorité via [médiateur, nom et coordonnées]. À défaut, les tribunaux de [ville] seront compétents. Le droit français est applicable.</p>
+
+</div></section>
+<section class="annexe" id="p-plan" hidden><span id="plan"></span>
+<div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Plan du site</h1></div>
+<div class="lg">
+<h2>Pages principales</h2>
+<ul>
+<li><a href="#accueil" onclick="fermerAnnexe()">Accueil</a> — présentation, services, technologies et tarifs</li>
+<li><a href="#services" onclick="fermerAnnexe()">Services</a> — appels entrants, sortants, multilingue, reporting</li>
+<li><a href="#process" onclick="fermerAnnexe()">Fonctionnement</a> — les quatre étapes de la mise en place</li>
+<li><a href="#avis-sec" onclick="fermerAnnexe()">Avis clients</a> — 21 témoignages dans sept secteurs</li>
+<li><a href="#tarifs" onclick="fermerAnnexe()">Tarifs</a> — Starter, Pro et Entreprise</li>
+<li><a href="#contact" onclick="fermerAnnexe()">Contact</a> — demander un rappel</li>
+<li><a href="#ecrire" onclick="fermerAnnexe()">Laisser votre avis</a> — écrire un témoignage</li>
+</ul>
+<h2>Boutique et compte</h2>
+<ul>
+<li><a href="#paiement" onclick="fermerAnnexe('checkout')">Paiement sécurisé</a> — carte, PayPal, Apple Pay</li>
+</ul>
+<h2>Informations légales</h2>
+<ul>
+<li><a href="#mentions" onclick="fermerAnnexe('mentions-legales')">Mentions légales</a></li>
+<li><a href="#confidentialite" onclick="fermerAnnexe('confidentialite')">Engagement de confidentialité</a></li>
+<li><a href="#cookies" onclick="fermerAnnexe('cookies')">Utilisation des cookies</a></li>
+<li><a href="#cgv" onclick="fermerAnnexe('cgv')">Conditions d'utilisation</a></li>
+<li><a href="#retract" onclick="fermerAnnexe('cgv')">Ventes et remboursements</a></li>
+</ul>
+<h2>Nous joindre</h2>
+<ul>
+<li>Téléphone : <a href="#contact" onclick="fermerAnnexe()">demander un rappel</a></li>
+<li>Formulaire : <a href="#contact" onclick="fermerAnnexe()">Parlons-en</a></li>
+</ul>
+</div></section>
+<section class="annexe" id="p-cookies" hidden><span id="cookies"></span><div class="annexe-tete"><button class="fermer" type="button" onclick="fermerAnnexe()">✕ Fermer</button><h1>Politique de cookies</h1></div><a class="logo" href="#accueil"><i></i>Allô Nova</a>
+
+<p class="crumb">Dernière mise à jour : décembre 2026</p>
+<div class="lg">
+<div class="warn"><strong>Allô Nova est une entreprise fictive.</strong> Cette page fait partie d'une maquette de démonstration : les champs entre crochets doivent être remplacés par les informations réelles avant toute mise en ligne, et les textes jurisprudents vérifiés par un professionnel du droit.</div>
+
+<div class="toc"><a href="#quoi">Ce qu'est un cookie</a><a href="#usage">Ce que nous utilisons</a><a href="#choix">Vos choix</a></div>
+<h2 id="quoi">1. Qu'est-ce qu'un cookie ?</h2>
+<p>Un cookie est un petit fichier déposé sur votre appareil lors de la visite d'un site. Il permet de mémoriser des préférences ou de mesurer l'audience.</p>
+<h2 id="usage">2. Ce que ce site utilise</h2>
+<ul>
+<li><strong>Cookies strictement nécessaires</strong> : le paiement Stripe en a besoin pour fonctionner. Ils ne requièrent pas votre consentement.</li>
+<li><strong>Mesure d'audience</strong> : [à compléter — par exemple Google Analytics, Matomo. Précisez si les données sont anonymisées].</li>
+<li><strong>Cookies publicitaires</strong> : [aucun / liste des partenaires].</li>
+</ul>
+<p>Ce site ne dépose actuellement que les cookies nécessaires à Stripe sur la page de paiement.</p>
+<h2 id="choix">3. Comment les refuser</h2>
+<p>Vous pouvez à tout moment supprimer ou bloquer les cookies depuis les réglages de votre navigateur. Le blocage des cookies strictement nécessaires peut empêcher le paiement de fonctionner. Une bannière de consentement doit être mise en place si une mesure d'audience ou des cookies publicitaires sont ajoutés.</p>
+<h2>4. Durée de conservation</h2>
+<p>Les cookies de mesure d'audience sont conservés [13 mois maximum]. Les cookies de session disparaissent à la fermeture du navigateur.</p>
+
+</div></section>
+<footer class="site">
+<div>© 2026 Allô Nova</div>
+<nav aria-label="Navigation de bas de page"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#avis-sec">Avis</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a></nav>
+<p class="mention">Allô Nova est une entreprise fictive : site de démonstration. Les avis et les chiffres présentés ont été rédigés pour la maquette.</p>
+</footer>
+<script>
+
+function ouvrirAnnexe(n){var e=document.getElementById('p-'+n);if(!e){console.warn('annexe inconnue: '+n);return}
+ document.querySelectorAll('.annexe').forEach(function(a){a.hidden=true});
+ e.hidden=false;document.body.classList.add('annexe-ouverte');e.scrollTop=0;
+ if(history.pushState)history.pushState({annexe:n},'','#'+n)}
+function fermerAnnexe(){document.querySelectorAll('.annexe').forEach(function(a){a.hidden=true});
+ document.body.classList.remove('annexe-ouverte');
+ if(history.pushState)history.pushState({},'','')}
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[data-annexe]');if(a){e.preventDefault();ouvrirAnnexe(a.dataset.annexe);return}
+ var v=e.target.closest('a[href$="avis.html"]');
+ if(v){e.preventDefault();ouvrirAnnexe('avis');return}
+ var p=e.target.closest('a[href^="checkout.html"]');
+ if(p){e.preventDefault();ouvrirAnnexe('checkout');return}
+ var l=e.target.closest('.annexe a[href$=".html"]');
+ if(l){e.preventDefault();ouvrirAnnexe(l.getAttribute('href').replace('.html',''))}});
+window.addEventListener('keydown',function(e){if(e.key==='Escape')fermerAnnexe()});
+window.addEventListener('popstate',function(){
+ var h=location.hash.slice(1);
+ if(document.getElementById('p-'+h))ouvrirAnnexe(h);else fermerAnnexe()});
+
+</script>
+<script>
+
+let s=0;setInterval(()=>{s++;timer.textContent=String(s/60|0).padStart(2,0)+':'+String(s%60).padStart(2,0)},1000);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');
+x.target.querySelectorAll('[data-n]').forEach(c=>{let v=0,n=+c.dataset.n;const i=setInterval(()=>{v+=Math.ceil(n/50);if(v>=n){v=n;clearInterval(i)}c.textContent=v},30)})}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+let AC,ringT,callT,sec=0,rec,inCall=false,voice=null,name='';
+const modal_=document.getElementById('modal');
+function $(i){return document.getElementById(i)}
+const keys='123456789*0#'.split('');
+document.querySelector('.pad').innerHTML=keys.map(k=>'<button onclick="key(\''+k+'\')">'+k+'</button>').join('');
+function key(k){if(inCall)return;beep(600+keys.indexOf(k)*40,.08);const s=$('scr');s.textContent=(s.dataset.d?s.textContent:'')+k;s.dataset.d=1}
+function openCall(){modal_.classList.add('open')}
+function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function ring(){beep(440,.4);setTimeout(()=>beep(480,.4),0)}
+function startCall(){if(inCall)return;inCall=true;$('callb').style.display='none';$('st').textContent='Appel en cours…';
+let n=0;ring();ringT=setInterval(()=>{n++;ring();if(n==2){clearInterval(ringT);pickup()}},2000)}
+function pickup(){$('st').textContent='Connecté';$('dial').style.display='none';$('talk').style.display='block';$('scr').style.display='none';
+sec=0;callT=setInterval(()=>{sec++;$('ct').textContent=String(sec/60|0).padStart(2,0)+':'+String(sec%60).padStart(2,0)},1000);
+say((window.ENTREPRISE?window.ENTREPRISE.nom:"Allô Nova")+" bonjour, je suis Léa, l'assistante virtuelle. Je peux répondre à vos questions ou vous faire une démonstration du site. Que souhaitez-vous ?");chips(['Démo','Tarifs','Avis','Contact']);stage='offerDemo';initRec()}
+function add(c,t){const d=document.createElement('div');d.className=c;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e9}
+
+let VOX=[],voxSel=null;
+function loadVox(){VOX=(speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang));
+ const score=v=>{const n=v.name.toLowerCase();let s=0;
+  if(/natural|neural|online/.test(n))s+=100;
+  if(/google/.test(n))s+=60;
+  if(/denise|eloise|vivienne|brigitte|audrey|am[eé]lie|julie|marie|hortense|lea|l[eé]a|thomas/.test(n))s+=30;
+  if(/female|femme/.test(n))s+=10;
+  if(/henri|paul|claude|male|homme|maged|daniel|jean/.test(n))s-=40;
+  if(/fr-fr|fr_fr/i.test(v.lang))s+=5;if(v.localService===false)s+=5;return s};
+ VOX.sort((a,b)=>score(b)-score(a));
+ const sel=document.getElementById('voxsel');
+ if(sel){sel.innerHTML=VOX.map((v,i)=>'<option value="'+i+'">'+v.name.replace(/Microsoft |Google /,'')+'</option>').join('');
+  sel.style.display=VOX.length>1?'':'none';sel.onchange=()=>{voxSel=VOX[+sel.value];say("Voilà, c'est ma nouvelle voix. Vous la trouvez comment ?")}}
+}
+if('speechSynthesis' in window){loadVox();speechSynthesis.onvoiceschanged=loadVox}
+function humanize(t){return t.replace(/(\d+)\s?euros/g,'$1 euros').replace(/\b24 heures sur 24\b/g,'vingt-quatre heures sur vingt-quatre').replace(/ pour cent/g,' pour cent').replace(/Allô Nova/g,'Allo Nova').replace(/\bSAV\b/g,'S A V').replace(/\bRGPD\b/g,'R G P D')}
+function chunks(t){const parts=t.match(/[^.!?:;]+[.!?:;]?/g)||[t];const out=[];let cur='';
+ parts.forEach(p=>{if((cur+p).length<110)cur+=p;else{if(cur)out.push(cur);cur=p}});if(cur)out.push(cur);return out.map(s=>s.trim()).filter(Boolean)}
+function say(t,cb){add('ia',t);
+ if(!('speechSynthesis' in window)){if(cb)setTimeout(cb,4000);return}
+ speechSynthesis.cancel();const v=voxSel||VOX[0];const list=chunks(humanize(t));
+ modal_.classList.add('speaking');try{rec&&rec.stop()}catch(e){}
+ list.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';if(v)u.voice=v;
+  const q=/\?\s*$/.test(txt),ex=/!\s*$/.test(txt);
+  u.rate=0.96+Math.random()*0.08;                 // débit légèrement variable
+  u.pitch=(q?1.12:ex?1.08:1.02)+Math.random()*0.04; // intonation montante pour les questions
+  u.volume=1;
+  if(i==list.length-1)u.onend=()=>{modal_.classList.remove('speaking');if(cb)cb();try{inCall&&rec&&rec.start()}catch(e){}};
+  speechSynthesis.speak(u)})}
+function initRec(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){$('mic').textContent='Micro non supporté : utilisez le clavier (Chrome recommandé).';return}
+rec=new R();rec.lang='fr-FR';rec.onresult=e=>{const t=e.results[0][0].transcript;add('me',t);reply(t)};
+rec.onend=()=>{if(inCall&&!speechSynthesis.speaking)try{rec.start()}catch(e){}};
+$('mic').textContent='🎙️ Parlez, je vous écoute (autorisez le micro).'}
+function sendT(){const v=$('ti').value.trim();if(!v)return;$('ti').value='';add('me',v);reply(v)}
+$('ti').addEventListener('keydown',e=>{if(e.key=='Enter')sendT()});
+
+const KB=[
+ [/prix|tarif|cout|combien|abonnement|forfait|payer|paiement/,"Nous avons trois formules : Starter à 99 euros par mois pour 200 appels, Pro à 349 euros pour 1000 appels avec reporting en direct, et Entreprise à 1499 euros avec volume illimité et équipe dédiée. Toutes sont sans engagement. Je vous conseille Pro pour une PME. Voulez-vous une démo ?",['Démo','Starter','Passer commande']],
+ [/starter/,"Starter, c'est 99 euros par mois : 200 appels, horaires de bureau et un rapport mensuel. Idéal pour démarrer.",['Pro','Tarifs']],
+ [/\bpro\b/,"Le forfait Pro est à 349 euros par mois : 1000 appels, 7 jours sur 7 et reporting en direct. C'est notre formule la plus choisie.",['Entreprise','Démo']],
+ [/entreprise|illimite|sur mesure/,"Entreprise, à 1499 euros par mois : volume illimité, 24 heures sur 24 et une équipe dédiée formée à votre métier.",['Démo','Contact']],
+ [/horaire|ouvert|disponib|24|week/,"Nos conseillers sont disponibles 24 heures sur 24, 7 jours sur 7 avec les formules Pro et Entreprise. Le Starter couvre les horaires de bureau.",['Tarifs']],
+ [/langue|anglais|espagnol|allemand|arabe|multilingue/,"Nous gérons cinq langues : français, anglais, espagnol, allemand et arabe, avec des conseillers natifs.",['Services']],
+ [/delai|rapide|combien de temps|mise en place|demarrer|lancement|72/,"Vous êtes opérationnel en 72 heures : brief, formation des conseillers, lancement puis optimisation continue.",['Démo']],
+ [/entrant|standard|reception/,"Pour les appels entrants, nous assurons le standard, le support client, la prise de rendez-vous et le SAV, avec un temps d'attente moyen de 12 secondes.",['Sortants','Démo']],
+ [/sortant|prospection|relance|enquete|demarchage/,"Pour les appels sortants : prospection, relances d'impayés, enquêtes de satisfaction. Vos scripts sont validés avec vous avant le lancement.",['Entrants']],
+ [/reporting|statistique|tableau|rapport|suivi|donnee/,"Le reporting live affiche en temps réel le volume d'appels, le taux de décroché et la satisfaction. Vous recevez aussi une analyse chaque semaine.",['Démo']],
+ [/securit|rgpd|donnees personnelles|confidential|enregistr/,"Vos données sont hébergées en Europe, conformes au RGPD, et les enregistrements sont chiffrés. Un accord de confidentialité est signé avec chaque conseiller.",['Tarifs']],
+ [/resili|engagement|annul|contrat/,"Aucun engagement : vous pouvez résilier à tout moment, directement depuis votre espace.",['Tarifs']],
+ [/avis|client|reference|temoign|confiance/,"Nous travaillons avec VoltaShop, Bleu Immo, Medilia, Orbit Bank et Natura Plus. Notre satisfaction client est de 98 pour cent.",['Démo']],
+ [/essai|gratuit|tester/,"Je peux vous faire une démonstration guidée tout de suite, ou un conseiller peut organiser un essai. Souhaitez-vous la démo ?",['Démo']],
+ [/jeu|jouer/,"Je n'ai pas de jeu à vous proposer pendant l'appel. Mais je peux vous faire visiter le site !",['Démo']],
+ [/contact|rappel|rdv|rendez|humain|conseiller|parler a quelqu/,"Bien sûr. Laissez votre numéro dans le formulaire en bas de page : un conseiller humain vous rappelle sous une heure. Je vous y emmène.",['__contact']],
+ [/avis|temoignage|ils disent|clients satisfaits|note moyenne|reclamation des clients/,"Nous avons 21 avis clients dans sept secteurs, avec une note moyenne de 4,8 sur 5. Je vous les ouvre tout de suite.",['__avis']],
+ [/robot|\bia\b|intelligence|vrai|humain ou/,"Je suis Léa, l'assistante virtuelle d'Allô Nova. Je réponds à vos questions et je peux vous passer un conseiller humain.",['Démo']],
+ [/commande|acheter|souscrire|choisir|inscri/,"Parfait ! Je vous emmène sur la page de paiement du forfait Pro. Vous pourrez changer de forfait sur la page.",['__buy']],
+ [/service|faites|proposez|activite|entreprise|presentez/,"Allô Nova prend en charge vos appels entrants et sortants, en cinq langues, avec reporting en direct. Je peux vous le montrer en démonstration.",['Démo','Tarifs']],
+ [/probleme|souci|panne|aide|support/,"Je suis désolée pour ce désagrément. Décrivez-moi le problème en une phrase, ou je transmets votre demande à un conseiller.",['Contact']],
+ [/merci|au revoir|a bientot|bye|raccroche|c'est tout|ca sera tout/,"Merci de votre appel, excellente journée !",['__end']],
+ [/bonjour|salut|allo|hello|coucou/,"Bonjour ! Je peux vous présenter nos services, détailler les tarifs, ou vous faire une démonstration du site.",['Démo','Tarifs','Services']]
+];
+const DEMO=[
+ ['#services',"Voici nos services : appels entrants, appels sortants, multilingue et reporting en direct. Et ce qui compte le plus, ce sont nos clients : je vous fais descendre voir leurs avis tout de suite."],
+ ['.stats',"Quelques chiffres : 98 pour cent de satisfaction, disponibilité 24 heures sur 24, 12 secondes d'attente moyenne et 350 conseillers."],
+ ['#process',"Le fonctionnement : un brief, la formation des conseillers, le lancement, puis l'optimisation continue. Vous êtes opérationnel en 72 heures."],
+ ['#tarifs',"Et voici les tarifs : Starter à 99 euros, Pro à 349 euros, Entreprise à 1499 euros. Cliquez sur un forfait pour accéder au paiement sécurisé."],
+ ['#contact',"Enfin, ce formulaire permet d'être rappelé par un conseiller en moins d'une heure."]
+];
+let demoOn=false,stage='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function chips(a){const old=document.querySelector('.chips');if(old)old.remove();if(!a||!a.length)return;
+ const d=document.createElement('div');d.className='chips';
+ a.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{add('me',l);reply(l)};d.appendChild(b)});
+ $('chat').appendChild(d);$('chat').scrollTop=1e9}
+function hl(sel){document.querySelectorAll('.demo-hl').forEach(e=>e.classList.remove('demo-hl'));const e=document.querySelector(sel);
+ if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('demo-hl')}}
+function startDemo(){demoOn=true;modal_.classList.add('mini');
+ say("Avec plaisir, je vous fais visiter le site en cinq étapes. Suivez-moi !",()=>demoStep(0))}
+function demoStep(i){if(!demoOn)return;
+ if(i>=DEMO.length){demoOn=false;hl('body');window.scrollTo({top:0,behavior:'smooth'});modal_.classList.remove('mini');
+  say("Voilà, c'est la fin de la démonstration. Avez-vous des questions, ou souhaitez-vous passer commande ?");chips(['Tarifs','Passer commande','Contact']);return}
+ hl(DEMO[i][0]);say(DEMO[i][1],()=>setTimeout(()=>demoStep(i+1),600))}
+function stopDemo(){demoOn=false;modal_.classList.remove('mini');document.querySelectorAll('.demo-hl').forEach(e=>e.classList.remove('demo-hl'))}
+function reply(t){const s=norm(t);stopDemoIfAsked(s);let r=null,c=null;
+ // 1) moteur par entreprise (fiche window.ENTREPRISE) : prioritaire
+ if(window.MOTEUR && !demoOn){const rep=window.MOTEUR.repond(t,name);
+  if(rep && !/^\s*$/.test(rep)){const basse=rep.toLowerCase();
+   let cc=null;
+   if(/prix|tarif|offre|euros/.test(basse))cc=['Démo','Contact','Services'];
+   else if(/conseiller|rappel|rappelle|email|téléphone/.test(basse))cc=['Démo','Tarifs'];
+   else if(/démonstration|démo|essai/.test(basse))cc=['Tarifs','Contact'];
+   setTimeout(()=>say(rep),500);chips(cc);return}}
+ if(demoOn&&!/stop|arrete|pause|question|attends|attendez/.test(s))return;
+ if(/stop|arrete|pause|attends|attendez/.test(s)&&demoOn){stopDemo();speechSynthesis.cancel();setTimeout(()=>say("Pas de souci, j'arrête la démo. Que voulez-vous savoir ?"),300);chips(['Tarifs','Services']);return}
+ const m=s.match(/(?:je m'appelle|moi c'est|mon prenom est|je suis) ([a-z-]+)/);
+ if(m&&!/interesse|cherche|a la|un |une /.test(m[1])){name=m[1][0].toUpperCase()+m[1].slice(1);r="Enchantée "+name+" ! Que puis-je faire pour vous : une démo, les tarifs, ou une question ?";c=['Démo','Tarifs']}
+ else if(/\bdemo|demonstration|montre|visite|presente le site|fais voir/.test(s)){setTimeout(startDemo,400);return}
+ else if(stage=='offerDemo'&&/^(oui|ok|d'accord|vas-y|allez|bien sur|volontiers)/.test(s)){stage='';setTimeout(startDemo,400);return}
+ else{for(const k of KB){if(k[0].test(s)){r=k[1];c=k[2];break}}}
+ if(!r){r="Je n'ai pas bien saisi"+(name?', '+name:'')+". Je peux vous parler des services, des tarifs, des horaires, de la sécurité, ou vous faire une démonstration du site.";c=['Démo','Tarifs','Services','Contact']}
+ stage=(c&&c.includes('Démo'))?'offerDemo':'';
+ let act=null;if(c&&c[0]=='__end'){act='end';c=null}else if(c&&c[0]=='__contact'){act='contact';c=null}else if(c&&c[0]=='__buy'){act='buy';c=null}else if(c&&c[0]=='__avis'){act='avis';c=null}
+ setTimeout(()=>{say(r,()=>{if(act=='end')setTimeout(endCall,500);
+  if(act=='contact'){modal_.classList.add('mini');hl('#contact')}
+  if(act=='buy')setTimeout(()=>ouvrirAnnexe('checkout'),1200);
+  if(act=='avis')setTimeout(()=>ouvrirAnnexe('avis'),1200)});chips(c)},600)}
+function stopDemoIfAsked(){}
+function endCall(){stopDemo();inCall=false;clearInterval(ringT);clearInterval(callT);try{speechSynthesis.cancel();rec&&rec.stop()}catch(e){}
+modal_.classList.remove('open','speaking','mini');setTimeout(()=>{$('dial').style.display='';$('talk').style.display='none';$('scr').style.display='';$('scr').textContent='01 23 45 67 89';delete $('scr').dataset.d;$('callb').style.display='';$('st').textContent='Composez le 01 23 45 67 89';$('chat').innerHTML='';$('ct').textContent='00:00'},300)}
+document.querySelectorAll('a.btn[href="#contact"]').forEach(a=>{if(a.textContent.includes('appeler'))a.onclick=e=>{e.preventDefault();openCall()}});
+
+const LEAD='https://formspree.io/f/mwlbeone'; // Collez ici votre adresse Formspree, ex: https://formspree.io/f/abc12345
+(function(){
+ var f=document.getElementById('lead');if(!f)return;
+ f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var b=f.querySelector('button'),t=b.textContent;
+  b.disabled=true;b.textContent='Envoi…';
+  var d={nom:fnom.value,tel:ftel.value,entreprise:fent.value,origine:src.value,besoin:fmsg.value,page:location.href};
+  if(LEAD){
+   try{
+    var r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+    if(!r.ok){throw new Error('erreur '+r.status)}
+   }catch(err){
+    b.disabled=false;b.textContent=t;
+    alert('Envoi impossible : '+err.message+'. Appelez-nous directement.');
+    return;
+   }
+  }else{
+   console.log('Demande non envoyee (adresse LEAD vide) :',d);
+  }
+  document.getElementById('formok').style.display='block';
+  f.querySelectorAll('input,textarea,select').forEach(function(x){x.value=''});
+  b.textContent=t;b.disabled=false;
+ });
+})();
+
+</script>
+<script>
+
+document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var s=b.dataset.s;document.querySelectorAll('.rev').forEach(function(r){
+  var hid=(s!='all'&&r.dataset.sec!=s);r.classList.toggle('hide',hid);if(!hid)r.classList.add('on')});
+}});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rev').forEach(function(r){io.observe(r)});
+setTimeout(function(){document.querySelectorAll('.fi').forEach(function(f){f.style.width=(f.dataset.w||0)+'%'})},300);
+
+</script>
+<script>
+
+const P={starter:['Starter',99],pro:['Pro',349],entreprise:['Entreprise',1499]};
+const $=i=>document.getElementById(i);
+let plan=new URLSearchParams(location.search).get('plan');if(!P[plan])plan='pro';
+let method='card';
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2})+' €';
+function render(){const [n,p]=P[plan];$('pname').textContent='Forfait '+n;$('pprice').textContent=eur(p/1.2);$('tva').textContent=eur(p-p/1.2);$('tot').textContent=eur(p);
+$('plans').innerHTML=Object.keys(P).map(k=>'<a href="?plan='+k+'" class="'+(k==plan?'on':'')+'">'+P[k][0]+'</a>').join('');
+$('pay').textContent='Payer '+eur(p)}
+render();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');method=t.dataset.m;
+$('cardf').style.display=method=='card'?'':'none';const a=$('alt');a.style.display=method=='card'?'none':'';
+a.textContent=method=='paypal'?'Vous serez redirigé vers PayPal pour valider le paiement.':'Validez avec Face ID / Touch ID sur votre appareil Apple.'});
+$('num').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+$('exp').oninput=e=>{let v=e.target.value.replace(/\D/g,'');if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);e.target.value=v};
+$('pay').onclick=async()=>{
+ if(!/\S+@\S+\.\S+/.test($('email').value))return alert('Entrez un email valide.');
+ if(method=='card'&&($('num').value.replace(/\s/g,'').length<16||$('exp').value.length<5||$('cvc').value.length<3))return alert('Vérifiez les informations de carte.');
+ const b=$('pay');b.disabled=true;b.innerHTML='<span class="spin"></span>Traitement…';
+ // 1) Serveur Stripe disponible : redirection vers Stripe Checkout
+ try{const r=await fetch('/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,email:$('email').value})});
+  const d=await r.json();if(d.url){location.href=d.url;return}}catch(e){}
+ // 2) Sinon : mode démo (simulation)
+ setTimeout(()=>{$('main').style.display='none';$('done').style.display='block';
+ $('dmsg').textContent='Merci ! Reçu (simulation) envoyé à '+$('email').value+' pour le forfait '+P[plan][0]+'.'},1800)};
+
+</script>
+<script>(function(){
+document.querySelectorAll('#puces button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('#puces button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ var d=b.dataset.dom;
+ document.querySelectorAll('.rev').forEach(function(r){
+  var c=(d!=='all'&&r.dataset.dom!==d);
+  r.classList.toggle('cache',c);if(!c)r.classList.add('on')});
+}});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(r){io.observe(r)});
+setTimeout(function(){document.querySelectorAll('[data-w]').forEach(function(f){f.style.width=(f.dataset.w||0)+'%%'})},250);
+})();</script>
+<script>
+(function(){
+ var CLE='allonova_avis';
+ var grille=document.querySelector('#grille')||document.querySelector('#avis-sec .tm'),
+     puces=document.getElementById('puces'),
+     zone=document.getElementById('ecrire'),
+     sel=document.getElementById('e-dom');
+ if(!grille||!zone)return;
+
+ var doms=[];
+ document.querySelectorAll('#puces button[data-dom]').forEach(function(b){
+   if(b.dataset.dom!=='all'&&doms.indexOf(b.dataset.dom)<0)doms.push(b.dataset.dom);});
+ if(sel)sel.innerHTML=doms.map(function(d){return '<option>'+d+'</option>'}).join('')+'<option>Autre</option>';
+
+ function icoDom(d){var b=document.querySelector('#puces button[data-dom="'+d+'"]');
+   return b?b.textContent.trim().split(' ')[0]:'✨'}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function lit(){try{return JSON.parse(localStorage.getItem(CLE)||'[]')}catch(e){return[]}}
+ function ecrit(l){try{localStorage.setItem(CLE,JSON.stringify(l))}catch(e){}}
+ function filtre(d){document.querySelectorAll('.rev').forEach(function(r){
+   var c=(d!=='all'&&r.dataset.dom!==d);r.classList.toggle('cache',c);if(!c)r.classList.add('on')});}
+ function pastille(d){
+   if(!puces||puces.querySelector('button[data-dom="'+d+'"]'))return;
+   var b=document.createElement('button');b.dataset.dom=d;b.textContent='✨ '+d;
+   b.onclick=function(){document.querySelectorAll('#puces button').forEach(function(x){x.classList.remove('on')});
+     b.classList.add('on');filtre(d)};
+   puces.appendChild(b);}
+ function carte(a,i){
+   var n=parseInt(a.note,10)||5;
+   var el=document.createElement('article');
+   el.className='rev on';el.dataset.dom=a.dom||'Autre';
+   // badge de domaine comme les cartes existantes
+   var ico=a.ico||'✨';
+   el.innerHTML='<header><div class="av">'+esc((a.nom||'?').charAt(0))+'</div>'+
+     '<div><strong>'+esc(a.nom)+'</strong><span>'+esc(a.poste||'')+(a.ent?' · '+esc(a.ent):'')+'</span></div>'+
+     '<div class="badge">'+ico+'</div></header>'+
+     '<div class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'<b>'+n+'/5</b></div>'+
+     '<p>« '+esc(a.txt)+' »</p>'+
+     '<footer><span>À l\'instant</span><span class="ok">✔ Avis vérifié</span></footer>';
+   return el;
+ }
+ function repeindre(){
+   document.querySelectorAll('.rev[data-mien]').forEach(function(e){e.remove()});
+   lit().forEach(function(a,i){var c=carte(a,i);c.setAttribute('data-mien','1');grille.insertBefore(c,grille.firstChild);pastille(a.dom||'Autre')});
+ }
+ document.getElementById('e-envoyer').onclick=function(){
+   var nom=document.getElementById('e-nom').value.trim(),
+       txt=document.getElementById('e-txt').value.trim(),
+       msg=document.getElementById('e-msg');
+   if(!nom||!txt){msg.style.color='#ff4d6d';msg.textContent='Indiquez votre nom et votre avis.';return}
+   var l=lit();
+   l.push({nom:nom,poste:document.getElementById('e-poste').value.trim(),
+     ent:document.getElementById('e-ent').value.trim(),dom:sel.value,
+     note:document.getElementById('e-note').value,txt:txt,ico:icoDom(sel.value)});
+   ecrit(l);
+   ['e-nom','e-poste','e-ent','e-txt'].forEach(function(id){document.getElementById(id).value=''});
+   repeindre();
+   msg.style.color='';msg.textContent='Merci ! Votre avis est publié.';
+   setTimeout(function(){msg.textContent=''},3500);
+ };
+ repeindre();
+})();
+</script>
+<script>
+/* ===== Etat initial : toujours l'accueil ===== */
+(function(){
+  function depart(){
+    document.querySelectorAll('.annexe').forEach(function(a){a.hidden=true});
+    document.body.classList.remove('annexe-ouverte');
+    var m=document.getElementById('vue-accueil'); if(m) m.hidden=false;
+    if(location.hash){ try{history.replaceState({},'',location.pathname)}catch(e){} }
+    window.scrollTo(0,0);
+  }
+  depart();
+  window.addEventListener('load',depart);
+})();
+</script>
+
+
+
+<section id="legal-fin">
+  <p class="legal-titre">Allô Nova, centre d'appels — entreprise fictive, site de démonstration.</p>
+  <nav class="legal-liens" aria-label="Informations légales">
+    <a href="#" onclick="ouvrirAnnexe('confidentialite');return false">Engagement de confidentialité</a>
+    <a href="#" onclick="ouvrirAnnexe('cookies');return false">Utilisation des cookies</a>
+    <a href="#" onclick="ouvrirAnnexe('cgv');return false">Conditions d'utilisation</a>
+    <a href="#" onclick="ouvrirAnnexe('cgv');return false">Ventes et remboursements</a>
+    <a href="#" onclick="ouvrirAnnexe('mentions-legales');return false">Mentions légales</a>
+    <a href="#" onclick="ouvrirAnnexe('plan');return false">Plan du site</a>
+  </nav>
+  <p class="legal-copy">© 2026 Allô Nova. Les avis et les chiffres présentés ont été rédigés pour la maquette.</p>
+</section>
+<script>
+/* ============================================================
+   MOTEUR DE L'ASSISTANTE — lit window.ENTREPRISE
+   Repond a partir de la fiche, jamais au hasard.
+   ============================================================ */
+window.MOTEUR = (function(){
+  var E = window.ENTREPRISE || {};
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function liste(t){return t.map(function(x){return '• '+x}).join('\n')}
+  var OFF = function(){ return (E.offres||[]).map(function(o){return o.nom+' : '+o.prix+' — '+o.details}).join('. ') };
+
+  var REGLES = [
+    [/(prix|tarif|taris|cout|coute|combien|abonnement|forfait|offre|payer|paiement|facture)/, function(){
+      return "Nos offres : " + OFF() + ". " + (E.engagement||"") }],
+    [/(starter|basique|entree)/, function(){
+      var o=(E.offres||[])[0]; return o? o.nom+" : "+o.prix+", "+o.details+". "+(E.engagement||"") : null }],
+    [/(pro|professionnel)/, function(){
+      var o=(E.offres||[]).filter(function(x){return /pro/i.test(x.nom)&&!/entreprise/i.test(x.nom)})[0];
+      return o? o.nom+" : "+o.prix+", "+o.details+". "+(E.engagement||"") : null }],
+    [/(entreprise|illimite|sur mesure|grand compte)/, function(){
+      var o=(E.offres||[]).filter(function(x){return /entreprise/i.test(x.nom)})[0];
+      return o? o.nom+" : "+o.prix+", "+o.details+". "+(E.engagement||"") : null }],
+    [/(horaire|ouvert|ouvre|disponib|ferme|nuit|week|dimanche|24)/, function(){
+      return E.horaires? "Nos horaires : "+E.horaires : null }],
+    [/(langue|anglais|espagnol|allemand|arabe|multilingue|interprete)/, function(){
+      return E.langues&&E.langues.length? "Nous couvrons "+E.langues.join(', ')+"." : null }],
+    [/(service|faites|propos|activite|metier|prestation)/, function(){
+      return E.services&&E.services.length? "Voici ce que nous faisons :\n"+liste(E.services) : null }],
+    [/(delai|combien de temps|mise en place|demarr|lancement|rapide)/, function(){
+      return E.delaiMiseEnRoute? "Vous êtes opérationnel en "+E.delaiMiseEnRoute+" après le brief et la formation des conseillers." : null }],
+    [/(attente|rapidite|vitesse|decroch)/, function(){
+      return E.delaiAttente? "Le temps d'attente moyen est de "+E.delaiAttente+"." : null }],
+    [/(satisfaction|avis|note|client content|temoignage)/, function(){
+      var parts=[]; if(E.satisfaction)parts.push("Notre satisfaction client est de "+E.satisfaction);
+      if(E.effectif)parts.push("nous sommes "+E.effectif);
+      return parts.length? parts.join(', ')+"." : null }],
+    [/(rgpd|securit|donnee|confidential|enregistr|protection)/, function(){
+      return E.confidentialite||null }],
+    [/(resili|engagement|annul|contrat|arret)/, function(){
+      return E.engagement||null }],
+    [/(adresse|situ|ou etes|locaux|bureau|localisation)/, function(){
+      return E.adresse? "Nous sommes au "+E.adresse+"." : null }],
+    [/(telephone|numero|appeler|joindre|contacter|email|mail)/, function(){
+      var p=[]; if(E.telephone)p.push("par téléphone au "+E.telephone); if(E.email)p.push("par email à "+E.email);
+      return p.length? "Vous pouvez nous joindre "+p.join(' ou ')+". Un conseiller vous rappelle sous une heure." : null }],
+    [/(essai|gratuit|test|demo|montr)/, function(){
+      return "Je peux vous faire une démonstration guidée du site tout de suite, ou un conseiller peut organiser un essai." }],
+    [/(qui etes|presentation|parlez moi|votre entreprise|qu est ce que vous)/, function(){
+      return E.nom+" est un "+E.activite+". "+(E.slogan?E.slogan+". ":"")+(E.services&&E.services.length?"Nous couvrons "+E.services.length+" domaines de prestation.":"") }],
+    [/(merci|au revoir|bientot|bye|c est tout|ca sera tout)/, function(){
+      return "Merci de votre appel, excellente journée !"; }],
+    [/(bonjour|salut|allo|hello|coucou)/, function(){
+      return "Bonjour ! Je suis l'assistante de "+E.nom+". Je peux vous renseigner sur nos services, nos tarifs ou nos horaires." }],
+    [/(robot|ia|intelligence|humain|vraie personne)/, function(){
+      return "Je suis l'assistante virtuelle de "+E.nom+". Je réponds à vos questions, et je peux vous passer un conseiller humain." }]
+  ];
+
+  function repond(question, prenom){
+    var q = norm(question);
+    if(!q.trim()) return null;
+    // 1) questions frequentes : il faut une correspondance FORTE (phrase entiere)
+    var fq = null;
+    (E.questionsFrequentes||[]).forEach(function(f){
+      if(fq) return;
+      var fq0 = norm(f.q);
+      var mots = q.split(/\s+/).filter(function(m){return m.length>4});
+      if(!mots.length) return;
+      var hits = mots.filter(function(m){return fq0.indexOf(m)>=0}).length;
+      if(hits >= 2 && hits/mots.length >= 0.5) fq = f;
+    });
+    if(fq) return fq.r;
+    // 2) regles par mots cles : elles decident
+    for(var i=0;i<REGLES.length;i++){
+      if(REGLES[i][0].test(q)){
+        var r=REGLES[i][1]();
+        if(r) return r;
+      }
+    }
+    // 3) repli explicite, jamais d invention
+    return (prenom? prenom+", " : "")+(E.repli || "Je n'ai pas cette information. Un conseiller vous rappelle avec la réponse exacte.");
+  }
+  return { repond: repond, fiche: E };
+})();
+</script>
+<script>
+(function(){
+  var CLE='allonova_entreprise', base=JSON.parse(JSON.stringify(window.ENTREPRISE||{}));
+  function $(i){return document.getElementById(i)}
+  function chargement(){
+    var s=null; try{s=JSON.parse(localStorage.getItem(CLE)||'null')}catch(e){}
+    if(s){ window.ENTREPRISE=s; if(window.MOTEUR&&MOTEUR.fiche!==s){} }
+    var E=window.ENTREPRISE||{};
+    if(!$('f-nom'))return;
+    $('f-nom').value=E.nom||''; $('f-act').value=E.activite||'';
+    $('f-tel').value=E.telephone||''; $('f-mail').value=E.email||'';
+    $('f-adr').value=E.adresse||''; $('f-hor').value=E.horaires||'';
+    $('f-eng').value=E.engagement||'';
+    $('f-serv').value=(E.services||[]).join('\n');
+    $('f-off').value=(E.offres||[]).map(function(o){return o.nom+' / '+o.prix+' / '+o.details}).join('\n');
+    $('f-faq').value=(E.questionsFrequentes||[]).map(function(f){return f.q+' / '+f.r}).join('\n');
+  }
+  $('f-enr').onclick=function(){
+    var l=function(v){return (v||'').trim()};
+    var off=l($('f-off').value).split('\n').filter(Boolean).map(function(x){
+      var p=x.split('/'); return {nom:l(p[0])||'Offre',prix:l(p[1])||'sur devis',details:l(p[2])||''}});
+    var faq=l($('f-faq').value).split('\n').filter(Boolean).map(function(x){
+      var p=x.split('/'); return {q:l(p[0]),r:l(p.slice(1).join('/'))}});
+    var E=JSON.parse(JSON.stringify(base));
+    E.nom=l($('f-nom').value)||base.nom; E.activite=l($('f-act').value)||base.activite;
+    E.telephone=l($('f-tel').value); E.email=l($('f-mail').value);
+    E.adresse=l($('f-adr').value); E.horaires=l($('f-hor').value);
+    E.engagement=l($('f-eng').value);
+    E.services=l($('f-serv').value).split('\n').filter(Boolean);
+    if(off.length)E.offres=off;
+    if(faq.length)E.questionsFrequentes=faq;
+    window.ENTREPRISE=E; try{localStorage.setItem(CLE,JSON.stringify(E))}catch(e){}
+    // regenerer le moteur avec la nouvelle fiche
+    var s=document.createElement('script');
+    s.textContent=document.getElementById('moteur-src').textContent;
+    document.body.appendChild(s); s.remove();
+    $('f-msg').textContent='Fiche enregistrée. '+E.nom+' est actif.';
+    setTimeout(function(){$('f-msg').textContent=''},4000);
+  };
+  $('f-reinit').onclick=function(){
+    try{localStorage.removeItem(CLE)}catch(e){}
+    window.ENTREPRISE=JSON.parse(JSON.stringify(base));
+    var s=document.createElement('script');
+    s.textContent=document.getElementById('moteur-src').textContent;
+    document.body.appendChild(s); s.remove();
+    chargement(); $('f-msg').textContent='Retour à Allô Nova.';
+    setTimeout(function(){$('f-msg').textContent=''},3000);
+  };
+  chargement();
+})();
+</script>
+<script>
+/* ===== Paiement : appelle le serveur Stripe ===== */
+(function(){
+  var API = window.API_PAIEMENT || '';   // vide = meme domaine que la page
+  function vers(plan){
+    var url = (API || '') + '/create-checkout-session';
+    fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({plan: plan, email: (document.getElementById('e-mail')||{}).value || ''})})
+    .then(function(r){ return r.json() })
+    .then(function(d){
+      if(d && d.url){ location.href = d.url; return }
+      throw new Error(d && d.error ? d.error : 'reponse inattendue');
+    })
+    .catch(function(e){
+      alert("Paiement indisponible : " + e.message +
+        "\n\nLe paiement demande le serveur Stripe. Suivez le guide de mise en ligne.");
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-payer]');
+    if(a){ e.preventDefault(); vers(a.getAttribute('data-payer')); }
+  });
+})();
+</script>
+</body></html>
