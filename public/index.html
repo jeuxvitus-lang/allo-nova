@@ -410,8 +410,8 @@ window.ENTREPRISE = {
     <div class="ligne-f plein"><label>Engagement / résiliation</label><input id="f-eng" placeholder="Ex. sans engagement, résiliable à tout moment"></div>
   </div>
   <div class="bas-fiche">
-    <button class="btn" type="button" id="f-enr">Enregistrer et activer</button>
-    <button class="btn-fantome" type="button" id="f-reinit">Revenir à Allô Nova</button>
+    <button class="btn" type="button" id="f-enr">Choisir mon forfait</button>
+  
     <span id="f-msg"></span>
   </div>
   <p class="divulg">Votre fiche est enregistrée dans ce navigateur. Pour la partager avec vos visiteurs, exportez-la et envoyez-la à votre hébergeur.</p>
@@ -1311,28 +1311,25 @@ window.MOTEUR = (function(){
     $('f-off').value=(E.offres||[]).map(function(o){return o.nom+' / '+o.prix+' / '+o.details}).join('\n');
     $('f-faq').value=(E.questionsFrequentes||[]).map(function(f){return f.q+' / '+f.r}).join('\n');
   }
-  $('f-enr').onclick=function(){
-    var l=function(v){return (v||'').trim()};
-    var off=l($('f-off').value).split('\n').filter(Boolean).map(function(x){
-      var p=x.split('/'); return {nom:l(p[0])||'Offre',prix:l(p[1])||'sur devis',details:l(p[2])||''}});
-    var faq=l($('f-faq').value).split('\n').filter(Boolean).map(function(x){
-      var p=x.split('/'); return {q:l(p[0]),r:l(p.slice(1).join('/'))}});
-    var E=JSON.parse(JSON.stringify(base));
-    E.nom=l($('f-nom').value)||base.nom; E.activite=l($('f-act').value)||base.activite;
-    E.telephone=l($('f-tel').value); E.email=l($('f-mail').value);
-    E.adresse=l($('f-adr').value); E.horaires=l($('f-hor').value);
-    E.engagement=l($('f-eng').value);
-    E.services=l($('f-serv').value).split('\n').filter(Boolean);
-    if(off.length)E.offres=off;
-    if(faq.length)E.questionsFrequentes=faq;
-    window.ENTREPRISE=E; try{localStorage.setItem(CLE,JSON.stringify(E))}catch(e){}
-    // regenerer le moteur avec la nouvelle fiche
-    var s=document.createElement('script');
-    s.textContent=document.getElementById('moteur-src').textContent;
-    document.body.appendChild(s); s.remove();
-    $('f-msg').textContent='Fiche enregistrée. '+E.nom+' est actif.';
-    setTimeout(function(){$('f-msg').textContent=''},4000);
-  };
+ $('f-enr').onclick=function(){
+  var l=function(v){return (v||'').trim()};
+  var E=JSON.parse(JSON.stringify(base));
+  E.nom=l($('f-nom').value)||base.nom;
+  E.activite=l($('f-act').value)||base.activite;
+  E.telephone=l($('f-tel').value);
+  E.email=l($('f-mail').value);
+  E.adresse=l($('f-adr').value);
+  E.horaires=l($('f-hor').value);
+  E.engagement=l($('f-eng').value);
+  E.services=l($('f-serv').value).split('\n').filter(Boolean);
+  window.ENTREPRISE=E;
+  try{localStorage.setItem(CLE,JSON.stringify(E))}catch(e){}
+  $('f-msg').textContent='Fiche enregistrée.';
+  setTimeout(function(){
+    var c=document.getElementById('tarifs');
+    if(c&&c.scrollIntoView)c.scrollIntoView({behavior:'smooth',block:'start'});
+  },400);
+};
   $('f-reinit').onclick=function(){
     try{localStorage.removeItem(CLE)}catch(e){}
     window.ENTREPRISE=JSON.parse(JSON.stringify(base));
